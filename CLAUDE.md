@@ -2,7 +2,7 @@
 
 Video- und Motion-Produktion für **CompliHub360**: Instagram-Reels, Marketing-Clips, Erklärvideos (15 s bis 5 min). Fork von [claude-motion](https://github.com/whaleyxbt/claude-motion) (MIT). Dessen Mechanik steht in `AGENTS.md` (unten eingebunden), dessen Skills unter `.claude/skills/` (`motion-design`, `review-loop`, `sound-design`, `web-sims`).
 
-**Starte jede Video-Aufgabe mit dem Skill `c360-director`.** Er legt Ablauf, Format, Tonprofil und Maschine fest; `c360-brand` ist die CI, `c360-review` die Abnahme. Wo `AGENTS.md` und diese Datei sich widersprechen (Palette `C`/`F` in `src/lib.ts`, Coral-Akzent, Instrument Serif), gilt diese Datei — das sind Werte des Upstream-Beispiels, nicht unsere.
+**Starte jede Video-Aufgabe mit dem globalen Skill `motion-toolbox`, falls er geladen ist:** Er fragt, was entstehen soll, und schlägt Werkzeug, Shot-Rezepte und Stile vor (video-shotcraft, Lemo Opuscar, Manim, pixelfx, librosa, Blender MCP, react-three-rapier). Danach übernimmt `c360-director`; ohne `motion-toolbox` startest du direkt dort. **Die Regie liegt immer bei `c360-director`.** Er legt Ablauf, Format, Tonprofil und Maschine fest; `c360-brand` ist die CI, `c360-review` die Abnahme. Wo `AGENTS.md` und diese Datei sich widersprechen (Palette `C`/`F` in `src/lib.ts`, Coral-Akzent, Instrument Serif), gilt diese Datei — das sind Werte des Upstream-Beispiels, nicht unsere.
 
 ## Die DNA gilt immer
 
