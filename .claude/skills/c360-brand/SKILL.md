@@ -21,7 +21,23 @@ Alles Visuelle kommt aus `src/brand/brand.ts`. Komponenten schreiben **keine** H
 - Flächen: **der Gradient** (`GRADIENT`, Festlegung 2026-08-25 — genau diese Kombination, keine Varianten) oder **Petrol** (`C.petrol` → `C.petrolDeep`) für Endcard und Kontrast.
 - Text: `C.ink` auf hell, `C.onPetrol` auf Petrol. Display in `C.petrol`.
 - **Gold ist der eine Akzent** und markiert die Pointe — ein Wort pro Zeile (`*wort*` in `KineticLine`), ein Haken, ein Punkt. Text-Gold: `C.goldOnLight` (hell) / `C.goldOnPetrol` (Petrol); `C.gold` nur für Flächen und Marke.
+- **Goldene Linien** sind ein eigenes Element und zählen nicht als zweite Pointe (Abschnitt unten).
 - Rot/Warning gibt es im Video nicht als Stilmittel. Wo Risiko-Stufen gezeigt werden müssen, gelten die Compass-Statusfarben der Risk Map — sachlich, nie dramatisiert.
+
+## Goldene Linien (Festlegung 2026-12-06)
+
+Goldene Linien mit Lichtpunkten sind das **führende Brand-Element jeder Motion Graphic**: Website-Bewegung, Reels, Erklärfilme. Sie zeigen, was CompliHub360 tut: Dinge verbinden. Quelle → Ziel, Frage → Antwort, Priorität → Fachperson. Vorbild ist der Startseiten-Hero (vier Quellen laufen in das Fragefeld) und die Matchmaking-Section (Prioritäten laufen senkrecht in die Anbieterkarten).
+
+- **Bedeutung zuerst:** Jede Linie verbindet zwei Dinge, die im Bild stehen. Keine Linie als Deko, keine Linie ins Leere.
+- **Farbe:** `C.goldBright` für Linie, Endpunkte und Lichtpunkt; nie als Fläche, nie als Statusfarbe.
+- **Strich:** fein, bei 1080 px Breite ≈ 2–3 px (Web: 1,4–1,8 px), runde Enden, weiche Bézier-Kurve statt Ecken. Endpunkte als Punkte (Web r 4 px).
+- **Anzahl:** höchstens vier Linien gleichzeitig, sonst wird es ein Schaltplan.
+- **Verankert:** Linien beginnen und enden an Objekten (Kachel, Karte, Feld), nicht an festen Bildkoordinaten. Bewegen sich die Objekte, bewegen sich die Enden mit.
+- **Bewegung:** Die Linie zeichnet sich einmal (`EASE.move`, versetzt je Linie), danach fährt ein Lichtpunkt sie ab. Im Web alle 7 s (Nutzerwunsch 2026-12-06), im Video auf einen Beat der Timeline. Kein Dauerflimmern, kein Pulsieren.
+- **Reduzierte Bewegung (Web):** Linien stehen fertig, keine Lichtpunkte.
+- **Shot-Rezept:** `glow-flyline-moves` (flyline-arc) aus video-shotcraft; für 3D-Fahrten `sims/`.
+
+Eine Komponente dafür gibt es in `src/c360/` noch nicht. Wer die erste Linie baut, legt sie dort an (Pfad, Zeichnen, Lichtpunkt aus der Timeline).
 
 ## Schrift
 
