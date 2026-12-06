@@ -35,6 +35,7 @@ Treffer → nicht selbst auflösen. Stelle und Filterpunkt benennen, Nutzer frag
 - [ ] Gold markiert genau die Pointe des Frames.
 - [ ] Logo-Geometrie unverändert, Claim nur ab ~90 px.
 - [ ] Der Gradient ist der Gradient — keine Variante.
+- [ ] Goldene Linien führen: Jede verbindet zwei Dinge im Bild, höchstens vier gleichzeitig, Enden an Objekten verankert, Lichtpunkt auf einem Beat statt Dauerflimmern (`c360-brand`, Goldene Linien).
 
 ## 3 · Instagram
 

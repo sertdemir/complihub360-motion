@@ -22,9 +22,9 @@ Volltext: `KN-BRAND-001` im Repo `sertdemir/complihub360-alpha` (`.knowledge/mem
 
 ## Ablauf (keine Stufe überspringen)
 
-1. **Brief klären** — Ziel, Zielgruppe, Kanal, Länge, eine Kernaussage, ein Hero-Moment. Fehlt etwas Entscheidendes: fragen.
+1. **Brief klären** — Ziel, Zielgruppe, Kanal, Länge, eine Kernaussage, ein Hero-Moment. Dazu: **Was verbinden die goldenen Linien?** Sie sind das führende Brand-Element jeder Motion Graphic (Festlegung 2026-12-06, Regeln in `c360-brand`). Fehlt etwas Entscheidendes: fragen.
 2. **Format + Profil wählen** (Tabelle unten).
-3. **Storyboard als Canvas** (Artifact): für **jede** Szene drei Varianten auf **einer** Seite — Bild, Copy, Timing, Ton. Der Nutzer wählt je Szene in einem Durchgang. Ohne Abnahme wird nichts gebaut.
+3. **Storyboard als Canvas** (Artifact): für **jede** Szene drei Varianten auf **einer** Seite — Bild, Copy, Timing, Ton, dazu der Weg der goldenen Linien. Der Nutzer wählt je Szene in einem Durchgang. Ohne Abnahme wird nichts gebaut.
 4. **Timeline zuerst**: `videos/<id>/timeline.json` mit jedem Beat. Danach Szenen.
 5. **Bauen** in `videos/<id>/`, Composition in `src/Root.tsx` registrieren. Nur `src/brand/` und `src/c360/` für Farbe, Schrift, Logo, Bewegung.
 6. **Review-Loop** (`review-loop` + `c360-review`) bis ein ganzer Durchgang sauber ist.
