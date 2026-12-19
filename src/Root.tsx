@@ -6,6 +6,7 @@ import {FPS, H, TL, W} from './lib';
 import {FORMATS} from './brand/brand';
 import {ReelTemplate, reelDuration, reelFps} from '../videos/reel-template/ReelTemplate';
 import {Reel01, reel01Duration, reel01Fps} from '../videos/reel-01/Reel01';
+import {p4Duration, providerFps, TrailerProviderP4} from '../videos/trailer-provider/TrailerProvider';
 
 export const Root: React.FC = () => (
   <>
@@ -30,6 +31,14 @@ export const Root: React.FC = () => (
       width={FORMATS.reel.w}
       height={FORMATS.reel.h}
       defaultProps={{showSafe: false}}
+    />
+    <Composition
+      id="TrailerProvider-P4"
+      component={TrailerProviderP4}
+      durationInFrames={Math.round(p4Duration * providerFps)}
+      fps={providerFps}
+      width={FORMATS.wide.w}
+      height={FORMATS.wide.h}
     />
     {/* Upstream-Referenz aus claude-motion */}
     <Composition
