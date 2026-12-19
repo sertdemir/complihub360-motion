@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {C, clamp01, EASE, lerp, prog} from '../../src/brand/brand';
 import {Caption, LINE, Mono, rr, Sans, scribble, Serif, Stroke} from '../../src/c360/LineArt';
+import {HAND_WRITING, HAND_WRITING_TIP} from '../../src/c360/art/hand-writing';
 import {Schweif} from '../../src/c360/Schweif';
 import {MOCK, VO} from './copy';
 import TL from './timeline.json';
@@ -32,12 +33,12 @@ const Chip: React.FC<{x: number; y: number; text: string; k: number}> = ({x, y, 
   );
 };
 
+const HAND_SCALE = 0.52;
 const Hand: React.FC<{x: number; y: number; k: number}> = ({x, y, k}) => (
-  <g transform={`translate(${x} ${y})`} opacity={clamp01(k)}>
-    <path d="M150 40 C230 110 330 230 420 380 L560 300 C450 170 330 40 232 -24 Z" fill={C.paper} stroke={LINE.ink} strokeWidth={LINE.weight} strokeLinejoin="round" />
-    <path d="M0 0 L108 -96" stroke={LINE.ink} strokeWidth={9} strokeLinecap="round" />
-    <path d="M44 -14 C64 -52 128 -66 176 -44 C222 -22 238 26 214 60 C190 92 128 96 86 72 C52 52 32 14 44 -14 Z" fill={C.paper} stroke={LINE.ink} strokeWidth={LINE.weight} strokeLinejoin="round" />
-    <path d="M70 10 C92 -8 122 -10 146 2" fill="none" stroke={LINE.ink} strokeWidth={2.6} strokeLinecap="round" />
+  <g transform={`translate(${x} ${y}) scale(${HAND_SCALE}) translate(${-HAND_WRITING_TIP.x} ${-HAND_WRITING_TIP.y})`} opacity={clamp01(k)}>
+    {HAND_WRITING.map((h, i) => (
+      <path key={i} d={h.d} fill={h.ink ? LINE.ink : C.paper} />
+    ))}
   </g>
 );
 
