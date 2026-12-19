@@ -6,6 +6,7 @@ import {FPS, H, TL, W} from './lib';
 import {FORMATS} from './brand/brand';
 import {ReelTemplate, reelDuration, reelFps} from '../videos/reel-template/ReelTemplate';
 import {Reel01, reel01Duration, reel01Fps} from '../videos/reel-01/Reel01';
+import {partnerFps, t2Duration, t3Duration, TrailerPartnerT2, TrailerPartnerT3} from '../videos/trailer-partner/TrailerPartner';
 import {p4Duration, providerFps, TrailerProviderP4} from '../videos/trailer-provider/TrailerProvider';
 
 export const Root: React.FC = () => (
@@ -40,6 +41,8 @@ export const Root: React.FC = () => (
       width={FORMATS.wide.w}
       height={FORMATS.wide.h}
     />
+    <Composition id="TrailerPartner-T2" component={TrailerPartnerT2} durationInFrames={Math.round(t2Duration * partnerFps)} fps={partnerFps} width={FORMATS.wide.w} height={FORMATS.wide.h} />
+    <Composition id="TrailerPartner-T3" component={TrailerPartnerT3} durationInFrames={Math.round(t3Duration * partnerFps)} fps={partnerFps} width={FORMATS.wide.w} height={FORMATS.wide.h} />
     {/* Upstream-Referenz aus claude-motion */}
     <Composition
       id="EffortVideo"
