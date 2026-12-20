@@ -22,3 +22,12 @@ Die Figuren gelten für beide Trailer (Provider und Partner). Gezeichnet werden 
   Wahl („Carolyn – Warm Grounded Narrator“ und „Steven – Warm Explainer &
   Narrator“), Text wörtlich aus dem Briefing. Im Bild gekennzeichnet als
   „AI-generated voice“. Die Audiodateien liegen nicht im Repo.
+
+## Kombi-Probe P4: illustrierte Figur in der 3D-Bühne (2026-12-20)
+
+- `sims/trailer-p4/figure-back.png` und `hand-writing.png`: erzeugt mit
+  `gemini-nano-banana-3` über ElevenLabs, Vorlage war ein eigenes Model Sheet
+  derselben Figur. Freigestellt mit eigenem Skript. Stilisierte Illustration,
+  keine realistische Darstellung eines Menschen.
+- `figure.py` / `figure.glb` (Blender-Figur) bleiben als Alternative im Ordner,
+  die Szene lädt sie nicht mehr.

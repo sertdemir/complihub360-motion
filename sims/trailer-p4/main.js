@@ -3,14 +3,14 @@
 // Farben aus den Compass-Tokens, Text wörtlich aus dem Briefing bzw. den
 // Mock-Daten des Remotion-Trailers.
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import serifUrl from '@fontsource/ibm-plex-serif/files/ibm-plex-serif-latin-500-normal.woff2';
 import monoUrl from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2';
 import handUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2';
 import {COMPASS} from '../../src/brand/tokens.gen.ts';
 import {MOCK, VO} from '../../videos/trailer-provider/copy.ts';
-import figureUrl from './figure.glb';
+import figureUrl from './figure-back.png';
+import handUrl2 from './hand-writing.png';
 import TL from './timeline.json';
 
 const P = COMPASS.primitives;
@@ -345,40 +345,39 @@ const setup = async () => {
     padGroup.localToWorld(out.set((px / 800 - 0.5) * (PAD.w - 0.01), 0.018, (py / 1080 - 0.5) * (PAD.h - 0.01)));
 
   // Figur: bewusst abstrakt, ohne Gesicht, in Markentönen.
-  // Figur aus Blender (figure.py → figure.glb): abstrakt, ohne Gesicht.
-  // Die Szene setzt die Markentöne über die Materialnamen.
+  // Illustrierte Figur als Ebene in der 3D-Bühne (kombinierter Look).
+  // Unbeleuchtet, damit die Flächenfarben der Illustration exakt bleiben;
+  // der Schatten kommt über den Alphakanal.
   const FIG = {x: 0.08, z: 1.5};
-  const tone = {cloth: mat(C.petrol), cloth2: mat(C.petrolDeep), clay: mat('#eef1ee'), hair: mat(C.petrolDeep), collar: mat(C.paper)};
-  const gltf = await new GLTFLoader().parseAsync(await (await fetch(figureUrl)).arrayBuffer(), '');
-  gltf.scene.traverse((o) => {
-    if (!o.isMesh) return;
-    o.material = tone[o.material.name] ?? tone.cloth;
-    o.castShadow = true;
-    o.receiveShadow = true;
-  });
-  scene.add(gltf.scene);
-  // Stuhl
-  add(new RoundedBoxGeometry(0.5, 0.62, 0.06, 4, 0.03), mat(C.petrolSoft), [FIG.x, 0.92, FIG.z + 0.22]);
-  add(new THREE.CylinderGeometry(0.03, 0.03, 0.62, 16), mat(C.petrolSoft), [FIG.x, 0.3, FIG.z + 0.15]);
-  add(new THREE.CylinderGeometry(0.24, 0.24, 0.03, 32), mat(C.petrolSoft), [FIG.x, 0.015, FIG.z + 0.15]);
-  add(new RoundedBoxGeometry(0.46, 0.06, 0.44, 4, 0.03), mat(C.petrolSoft), [FIG.x, 0.62, FIG.z + 0.02]);
-  // Rechter Unterarm mit Hand: dreht sich um den Ellbogen zur Stiftspitze.
-  const armR = new THREE.Group();
-  const elbowR = new THREE.Vector3(FIG.x + 0.4, 0.94, FIG.z - 0.2);
-  armR.position.copy(elbowR);
-  const armParts = [];
-  gltf.scene.traverse((o) => {
-    if (o.name === 'foreR' || o.name.startsWith('handR')) armParts.push(o);
-  });
-  for (const o of armParts) {
-    o.position.set(0, 0, 0);
-    armR.add(o);
-  }
-  armR.matrixAutoUpdate = false;
-  scene.add(armR);
-  const ARM = {len: 0.34, reach: 0.105, curl: 0.085};
-  const pen = add(new THREE.CylinderGeometry(0.0065, 0.0065, 0.16, 12), mat(C.petrolDeep), [0, 0, 0]);
-  const penTip = add(new THREE.ConeGeometry(0.0065, 0.02, 12), mat(C.gold), [0, 0, 0]);
+  const loadTex = async (url) => {
+    const t = await new THREE.TextureLoader().loadAsync(url);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  };
+  const cutout = (tex, w, h) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({map: tex, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide}),
+    );
+    m.castShadow = true;
+    return m;
+  };
+  // Bildmaße: Scheitel bei y=115, Boden bei y=1030 von 1152 → Sitzhöhe 1,62 m.
+  const BODY_H = (1152 * 1.62) / 915;
+  const body = cutout(await loadTex(figureUrl), BODY_H * 0.75, BODY_H);
+  body.geometry.translate(0, BODY_H / 2 - ((1152 - 1030) / 915) * 1.62, 0);
+  body.position.set(FIG.x, 0, FIG.z);
+  scene.add(body);
+  // Schreibende Hand: liegt flach über dem Block, Stiftspitze im Ursprung.
+  const HAND = 0.4;
+  const hand = cutout(await loadTex(handUrl2), HAND, HAND);
+  hand.geometry.translate((0.5 - 0.105) * HAND, -(0.5 - 0.328) * HAND, 0);
+  hand.rotation.x = -Math.PI / 2;
+  const handGroup = new THREE.Group();
+  handGroup.rotation.y = -0.92;
+  handGroup.add(hand);
+  scene.add(handGroup);
 
   // ─── Der Schweif: runder Kopf, kein Lichtpunkt, läuft nach hinten aus ──────
   const path = new THREE.CatmullRomCurve3(
@@ -515,28 +514,8 @@ const setup = async () => {
     }
     padPoint(px, py, tip);
     const hover = active >= 0 && wp[active] > 0 && wp[active] < 1 ? 0 : 0.012;
-    tip.y += hover;
-    const penDir = new THREE.Vector3(0.32, 0.8, 0.5).normalize();
-    pen.position.copy(tip).addScaledVector(penDir, 0.1);
-    pen.quaternion.setFromUnitVectors(UP, penDir);
-    penTip.position.copy(tip).addScaledVector(penDir, 0.01);
-    penTip.quaternion.setFromUnitVectors(UP, penDir.clone().negate());
-    // Arm so drehen, dass die Fingerspitzen am Stift greifen.
-    grip.copy(tip).addScaledVector(penDir, 0.05);
-    wrist.copy(grip);
-    for (let k = 0; k < 4; k++) {
-      ay.subVectors(wrist, elbowR).normalize();
-      az.copy(UP).addScaledVector(ay, -UP.dot(ay)).normalize();
-      wrist.copy(grip).addScaledVector(ay, -ARM.reach).addScaledVector(az, ARM.curl);
-    }
-    ay.subVectors(wrist, elbowR);
-    const stretch = ay.length() / ARM.len;
-    ay.normalize();
-    az.copy(UP).addScaledVector(ay, -UP.dot(ay)).normalize();
-    ax.crossVectors(ay, az);
-    armR.matrix.makeBasis(ax, ay, az).setPosition(elbowR);
-    armR.matrixWorldNeedsUpdate = true;
-    void stretch;
+    handGroup.position.set(tip.x, tip.y + 0.012 + hover, tip.z);
+    handGroup.rotation.y = -0.92 + Math.sin(t * 34) * (hover ? 0 : 0.012);
 
     // Schweif
     drawSchweif(keyed(TL.schweif.tail, t), keyed(TL.schweif.head, t));
@@ -553,6 +532,12 @@ const setup = async () => {
     }
     camera.position.copy(camPos);
     camera.lookAt(camLook);
+    // Figur dreht sich zur Kamera und blendet aus, sobald die Kamera an ihr vorbei ist.
+    body.rotation.y = Math.atan2(camPos.x - FIG.x, camPos.z - FIG.z) * 0.85;
+    const seen = clamp01((camPos.z - 1.62) / 0.25);
+    body.material.opacity = seen;
+    body.visible = seen > 0.01;
+    body.castShadow = seen > 0.6;
 
     // Untertitel
     let line = '';
