@@ -3,12 +3,14 @@
 // Farben aus den Compass-Tokens, Text wörtlich aus dem Briefing bzw. den
 // Mock-Daten des Remotion-Trailers.
 import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import serifUrl from '@fontsource/ibm-plex-serif/files/ibm-plex-serif-latin-500-normal.woff2';
 import monoUrl from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2';
 import handUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2';
 import {COMPASS} from '../../src/brand/tokens.gen.ts';
 import {MOCK, VO} from '../../videos/trailer-provider/copy.ts';
+import figureUrl from './figure.glb';
 import TL from './timeline.json';
 
 const P = COMPASS.primitives;
@@ -343,42 +345,37 @@ const setup = async () => {
     padGroup.localToWorld(out.set((px / 800 - 0.5) * (PAD.w - 0.01), 0.018, (py / 1080 - 0.5) * (PAD.h - 0.01)));
 
   // Figur: bewusst abstrakt, ohne Gesicht, in Markentönen.
-  const clay = mat('#eef1ee');
-  const cloth = mat(C.petrol);
+  // Figur aus Blender (figure.py → figure.glb): abstrakt, ohne Gesicht.
+  // Die Szene setzt die Markentöne über die Materialnamen.
   const FIG = {x: 0.08, z: 1.5};
-  add(new THREE.CapsuleGeometry(0.2, 0.36, 8, 24), cloth, [FIG.x, 0.98, FIG.z]).scale.set(1.12, 1, 0.72);
-  add(new THREE.SphereGeometry(0.115, 32, 24), clay, [FIG.x, 1.5, FIG.z - 0.01]);
-  add(new THREE.CylinderGeometry(0.045, 0.05, 0.1, 20), clay, [FIG.x, 1.36, FIG.z]);
-  const hair = add(new THREE.SphereGeometry(0.122, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.56), mat(C.petrolDeep), [FIG.x, 1.505, FIG.z + 0.012]);
-  hair.rotation.x = 0.5;
+  const tone = {cloth: mat(C.petrol), cloth2: mat(C.petrolDeep), clay: mat('#eef1ee'), hair: mat(C.petrolDeep)};
+  const gltf = await new GLTFLoader().parseAsync(await (await fetch(figureUrl)).arrayBuffer(), '');
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    o.material = tone[o.material.name] ?? tone.cloth;
+    o.castShadow = true;
+    o.receiveShadow = true;
+  });
+  scene.add(gltf.scene);
+  // Stuhl
   add(new RoundedBoxGeometry(0.5, 0.62, 0.06, 4, 0.03), mat(C.petrolSoft), [FIG.x, 0.92, FIG.z + 0.22]);
   add(new THREE.CylinderGeometry(0.03, 0.03, 0.62, 16), mat(C.petrolSoft), [FIG.x, 0.3, FIG.z + 0.15]);
   add(new THREE.CylinderGeometry(0.24, 0.24, 0.03, 32), mat(C.petrolSoft), [FIG.x, 0.015, FIG.z + 0.15]);
   add(new RoundedBoxGeometry(0.46, 0.06, 0.44, 4, 0.03), mat(C.petrolSoft), [FIG.x, 0.62, FIG.z + 0.02]);
-  const limb = (r, material) => add(new THREE.CapsuleGeometry(r, 1, 6, 16), material, [0, 0, 0]);
-  const place = (m, a, b) => {
-    const d = new THREE.Vector3().subVectors(b, a);
-    const len = d.length();
-    m.position.copy(a).addScaledVector(d, 0.5);
-    m.scale.set(1, len, 1);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-  };
-  const shoulderR = new THREE.Vector3(FIG.x + 0.23, 1.24, FIG.z - 0.02);
-  const elbowR = new THREE.Vector3(FIG.x + 0.4, 0.93, FIG.z - 0.2);
-  const upperR = limb(0.06, cloth);
-  place(upperR, shoulderR, elbowR);
-  const foreR = limb(0.05, cloth);
-  const handR = add(new THREE.SphereGeometry(0.05, 24, 18), clay, [0, 0, 0]);
-  handR.scale.set(1, 0.7, 1.15);
+  // Rechter Unterarm mit Hand: dreht sich um den Ellbogen zur Stiftspitze.
+  const armR = new THREE.Group();
+  const elbowR = new THREE.Vector3(FIG.x + 0.4, 0.94, FIG.z - 0.2);
+  armR.position.copy(elbowR);
+  for (const n of ['foreR', 'handR']) {
+    const o = gltf.scene.getObjectByName(n);
+    o.position.set(0, 0, 0);
+    armR.add(o);
+  }
+  armR.matrixAutoUpdate = false;
+  scene.add(armR);
+  const ARM = {len: 0.34, reach: 0.118, curl: 0.078};
   const pen = add(new THREE.CylinderGeometry(0.0065, 0.0065, 0.16, 12), mat(C.petrolDeep), [0, 0, 0]);
   const penTip = add(new THREE.ConeGeometry(0.0065, 0.02, 12), mat(C.gold), [0, 0, 0]);
-  // linker Arm liegt ruhig auf dem Tisch
-  const shoulderL = new THREE.Vector3(FIG.x - 0.23, 1.24, FIG.z - 0.02);
-  const elbowL = new THREE.Vector3(FIG.x - 0.36, 0.92, FIG.z - 0.2);
-  const handLpos = new THREE.Vector3(FIG.x - 0.2, DESK + 0.035, 1.0);
-  place(limb(0.06, cloth), shoulderL, elbowL);
-  place(limb(0.05, cloth), elbowL, handLpos);
-  add(new THREE.SphereGeometry(0.05, 24, 18), clay, handLpos.toArray()).scale.set(1.1, 0.6, 1.2);
 
   // ─── Der Schweif: runder Kopf, kein Lichtpunkt, läuft nach hinten aus ──────
   const path = new THREE.CatmullRomCurve3(
@@ -468,6 +465,10 @@ const setup = async () => {
   const camLook = new THREE.Vector3();
   const tip = new THREE.Vector3();
   const wrist = new THREE.Vector3();
+  const grip = new THREE.Vector3();
+  const ax = new THREE.Vector3();
+  const ay = new THREE.Vector3();
+  const az = new THREE.Vector3();
   const REST = [NOTE.x + 40, NOTE.y0 - 40];
   const liftCard = (c, t, at) => {
     const p = easeOut(prog(t, at, 1.1));
@@ -517,9 +518,22 @@ const setup = async () => {
     pen.quaternion.setFromUnitVectors(UP, penDir);
     penTip.position.copy(tip).addScaledVector(penDir, 0.01);
     penTip.quaternion.setFromUnitVectors(UP, penDir.clone().negate());
-    handR.position.copy(tip).add(new THREE.Vector3(0.035, 0.042, 0.06));
-    wrist.copy(handR.position).add(new THREE.Vector3(0.012, 0.004, 0.04));
-    place(foreR, elbowR, wrist);
+    // Arm so drehen, dass die Fingerspitzen am Stift greifen.
+    grip.copy(tip).addScaledVector(penDir, 0.05);
+    wrist.copy(grip);
+    for (let k = 0; k < 4; k++) {
+      ay.subVectors(wrist, elbowR).normalize();
+      az.copy(UP).addScaledVector(ay, -UP.dot(ay)).normalize();
+      wrist.copy(grip).addScaledVector(ay, -ARM.reach).addScaledVector(az, ARM.curl);
+    }
+    ay.subVectors(wrist, elbowR);
+    const stretch = ay.length() / ARM.len;
+    ay.normalize();
+    az.copy(UP).addScaledVector(ay, -UP.dot(ay)).normalize();
+    ax.crossVectors(ay, az);
+    armR.matrix.makeBasis(ax, ay, az).setPosition(elbowR);
+    armR.matrixWorldNeedsUpdate = true;
+    void stretch;
 
     // Schweif
     drawSchweif(keyed(TL.schweif.tail, t), keyed(TL.schweif.head, t));
