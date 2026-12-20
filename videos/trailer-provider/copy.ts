@@ -2,6 +2,19 @@
 // freigegebenen englischen Briefing (Freigabe Fachprüfung 2026-12-18).
 // Nichts umformulieren, ohne neue Freigabe.
 export const VO = {
+  p1: ['The first call doesn’t have to start with ‘Tell me about your business.’', 'It can start with ‘Here’s how I think we can help.’'],
+  p2: [
+    'A new lead comes in.',
+    'No company name. No clear scope.',
+    'So you look up what you can, ask for the missing details, and suggest a call.',
+    'While you wait, three other leads need your attention.',
+  ],
+  p3: [
+    'In this case, it takes a few working days just to get a time on the calendar.',
+    'Then there’s the call, the notes, the quote, and the follow-up.',
+    'By the time the quote goes out, seven to ten days can have passed.',
+    'And the client may still be comparing offers.',
+  ],
   p4: [
     'Now imagine opening your dashboard and seeing the consultation already booked.',
     'You have the time, the Risk Map, and the context the business shared.',
@@ -31,4 +44,31 @@ export const MOCK = {
     ['Returns', 'monthly'],
   ],
   notes: ['Scope', 'Pricing', 'Handover'],
+} as const;
+
+// Aus dem Briefing wörtlich: die Anfrage-Mail.
+export const MAIL = ['Hi, can you help us with', 'compliance in Germany?'] as const;
+
+// Eigene Beschriftungen für P1 bis P3, nicht aus dem Briefing. Brauchen vor dem
+// finalen Render die Freigabe. Die Tageszahlen in P3 sind ein Beispielablauf
+// innerhalb der im Sprechertext genannten „seven to ten days“.
+export const LABEL = {
+  p1Soon: 'STARTS IN 1 MIN',
+  p1Title: 'Consultation',
+  p1Join: 'Join call',
+  p2Mail: 'NEW MESSAGE',
+  p2Notes: ['Company name?', 'Scope?'],
+  p2Reply: 'REPLY',
+  p3Head: 'TWO WEEKS · ILLUSTRATIVE CASE',
+  p3Steps: [
+    [1, 'Reply'],
+    [3, 'Times'],
+    [4, 'Booked'],
+    [6, 'Call'],
+    [7, 'Notes'],
+    [9, 'Quote'],
+  ],
+  p3Follow: [10, 'Follow up'],
+  p3Notes: 'NOTES',
+  p3Quote: 'QUOTE',
 } as const;

@@ -7,7 +7,7 @@ import {FORMATS} from './brand/brand';
 import {ReelTemplate, reelDuration, reelFps} from '../videos/reel-template/ReelTemplate';
 import {Reel01, reel01Duration, reel01Fps} from '../videos/reel-01/Reel01';
 import {partnerFps, t2Duration, t3Duration, TrailerPartnerT2, TrailerPartnerT3} from '../videos/trailer-partner/TrailerPartner';
-import {p4Duration, providerFps, TrailerProviderP4} from '../videos/trailer-provider/TrailerProvider';
+import {p1Duration, p2Duration, p3Duration, p4Duration, providerFps, TrailerProviderP1, TrailerProviderP2, TrailerProviderP3, TrailerProviderP4} from '../videos/trailer-provider/TrailerProvider';
 
 export const Root: React.FC = () => (
   <>
@@ -33,6 +33,9 @@ export const Root: React.FC = () => (
       height={FORMATS.reel.h}
       defaultProps={{showSafe: false}}
     />
+    <Composition id="TrailerProvider-P1" component={TrailerProviderP1} durationInFrames={Math.round(p1Duration * providerFps)} fps={providerFps} width={FORMATS.wide.w} height={FORMATS.wide.h} />
+    <Composition id="TrailerProvider-P2" component={TrailerProviderP2} durationInFrames={Math.round(p2Duration * providerFps)} fps={providerFps} width={FORMATS.wide.w} height={FORMATS.wide.h} />
+    <Composition id="TrailerProvider-P3" component={TrailerProviderP3} durationInFrames={Math.round(p3Duration * providerFps)} fps={providerFps} width={FORMATS.wide.w} height={FORMATS.wide.h} />
     <Composition
       id="TrailerProvider-P4"
       component={TrailerProviderP4}
