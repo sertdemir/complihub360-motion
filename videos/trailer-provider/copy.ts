@@ -15,6 +15,10 @@ export const VO = {
     'By the time the quote goes out, seven to ten days can have passed.',
     'And the client may still be comparing offers.',
   ],
+  p5: [
+    'You arrive ready to explain what you’d take on, how you’d do it, and what it would cost.',
+    'That leaves more of the conversation for what matters: earning the client’s trust.',
+  ],
   p4: [
     'Now imagine opening your dashboard and seeing the consultation already booked.',
     'You have the time, the Risk Map, and the context the business shared.',
@@ -72,3 +76,10 @@ export const LABEL = {
   p3Notes: 'NOTES',
   p3Quote: 'QUOTE',
 } as const;
+
+// P5: die vier Abschnitte des eigenen Angebots stehen so im Briefing.
+export const PROPOSAL = ['Recommended services', 'Takeover approach', 'Scope', 'Pricing'] as const;
+// P6: Einblendung wörtlich aus dem Briefing. Die Endcard kommt aus src/c360/EndCard.
+export const CLOSE = ['Prepare for the client.', 'Spend the call earning their trust.'] as const;
+// Eigene Beschriftungen in P5, noch nicht freigegeben.
+export const LABEL_P5 = {doc: 'PROPOSAL', reminder: 'Call in 5 min'} as const;
