@@ -348,7 +348,7 @@ const setup = async () => {
   // Figur aus Blender (figure.py → figure.glb): abstrakt, ohne Gesicht.
   // Die Szene setzt die Markentöne über die Materialnamen.
   const FIG = {x: 0.08, z: 1.5};
-  const tone = {cloth: mat(C.petrol), cloth2: mat(C.petrolDeep), clay: mat('#eef1ee'), hair: mat(C.petrolDeep)};
+  const tone = {cloth: mat(C.petrol), cloth2: mat(C.petrolDeep), clay: mat('#eef1ee'), hair: mat(C.petrolDeep), collar: mat(C.paper)};
   const gltf = await new GLTFLoader().parseAsync(await (await fetch(figureUrl)).arrayBuffer(), '');
   gltf.scene.traverse((o) => {
     if (!o.isMesh) return;
@@ -366,14 +366,17 @@ const setup = async () => {
   const armR = new THREE.Group();
   const elbowR = new THREE.Vector3(FIG.x + 0.4, 0.94, FIG.z - 0.2);
   armR.position.copy(elbowR);
-  for (const n of ['foreR', 'handR']) {
-    const o = gltf.scene.getObjectByName(n);
+  const armParts = [];
+  gltf.scene.traverse((o) => {
+    if (o.name === 'foreR' || o.name.startsWith('handR')) armParts.push(o);
+  });
+  for (const o of armParts) {
     o.position.set(0, 0, 0);
     armR.add(o);
   }
   armR.matrixAutoUpdate = false;
   scene.add(armR);
-  const ARM = {len: 0.34, reach: 0.118, curl: 0.078};
+  const ARM = {len: 0.34, reach: 0.105, curl: 0.085};
   const pen = add(new THREE.CylinderGeometry(0.0065, 0.0065, 0.16, 12), mat(C.petrolDeep), [0, 0, 0]);
   const penTip = add(new THREE.ConeGeometry(0.0065, 0.02, 12), mat(C.gold), [0, 0, 0]);
 
@@ -543,6 +546,11 @@ const setup = async () => {
     hermite(TL.camera, 'look', t, camLook);
     camPos.x += Math.sin(t * 0.55) * 0.018;
     camPos.y += Math.sin(t * 0.43 + 1) * 0.012;
+    const dbg = window.__SIM_CONFIG?.cam; // nur für Prüfbilder
+    if (dbg) {
+      camPos.set(...dbg.pos);
+      camLook.set(...dbg.look);
+    }
     camera.position.copy(camPos);
     camera.lookAt(camLook);
 
