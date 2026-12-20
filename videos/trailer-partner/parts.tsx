@@ -1,6 +1,9 @@
 import React from 'react';
 import {C} from '../../src/brand/brand';
 import {LINE, Mono, rr, Stroke} from '../../src/c360/LineArt';
+import {Art} from '../../src/c360/art/Art';
+import {FIGURE_CONSULTANT} from '../../src/c360/art/figure-consultant';
+import {FIGURE_OWNER} from '../../src/c360/art/figure-owner';
 
 /** Fenster mit Titelzeile. `k` zeichnet es. */
 export const Win: React.FC<{x: number; y: number; w: number; h: number; k?: number; title?: string; color?: string; children?: React.ReactNode}> = ({
@@ -47,3 +50,15 @@ export const textLines = (x: number, y: number, w: number, n: number, gap = 26) 
   for (let i = 0; i < n; i++) d += `M${x} ${y + i * gap}h${(w * ws[i % 6]).toFixed(0)}`;
   return d;
 };
+
+/** Partner und Kunde am Tisch, dazwischen das Kundenprojekt. Dieselbe Runde in T1, T4 und T5. */
+export const Meeting: React.FC<{id: string; k: number; chart: number; growth?: number; color?: string}> = ({id, k, chart, growth = 0, color = LINE.before}) => (
+  <g opacity={k}>
+    <Stroke d={rr(786, 440, 348, 244, 20)} k={chart} color={color} fill={C.paper} />
+    <Chart x={826} y={480} w={268} h={164} k={chart} color={color} />
+    <Stroke d="M1088 492L1150 424" k={growth} color={color} weight={4} opacity={0.7} />
+    <Art paths={FIGURE_CONSULTANT} id={`${id}-a`} x={-156} y={84} size={1200} color={color} />
+    <Art paths={FIGURE_OWNER} id={`${id}-b`} x={1010} y={191} size={900} color={color} />
+    <Stroke d="M40 930H1880" k={k} color={color} />
+  </g>
+);
