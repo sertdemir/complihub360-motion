@@ -14,3 +14,11 @@
 Die Figuren sind stilisierte Linienzeichnungen und keine realistischen Menschen. Eine Kennzeichnung nach den Regeln für KI-erzeugte realistische Inhalte ist deshalb nicht ausgelöst. Kommt eine KI-Sprecherstimme dazu, wird sie gekennzeichnet.
 
 Die Figuren gelten für beide Trailer (Provider und Partner). Gezeichnet werden sie über `src/c360/art/Art.tsx`.
+
+## 3D-Probe P4 (`sims/trailer-p4/`, 2026-12-20)
+
+- Szene, Figur und Schweif sind im Code gebaut (three.js), nichts generiert.
+- Sprecherstimme zur Probe: ElevenLabs `eleven_v4`, zwei Bibliotheksstimmen zur
+  Wahl („Carolyn – Warm Grounded Narrator“ und „Steven – Warm Explainer &
+  Narrator“), Text wörtlich aus dem Briefing. Im Bild gekennzeichnet als
+  „AI-generated voice“. Die Audiodateien liegen nicht im Repo.
