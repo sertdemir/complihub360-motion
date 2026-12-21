@@ -161,6 +161,7 @@ export const createStage = async ({drawScreen, props = true} = {}) => {
     g.fillRect(0, 0, w, h);
   });
   const camera = new THREE.PerspectiveCamera(38, W / H, 0.05, 60);
+  scene.userData.camera = camera;
 
   scene.add(new THREE.HemisphereLight('#ffffff', '#dfe9e6', 2.5));
   const sun = new THREE.DirectionalLight('#fff6e6', 1.25);
@@ -293,60 +294,90 @@ export const addBackFigure = async (stage, {role = 'petrol', to, FIG = {x: 0.08,
   };
 };
 
-/** Der Schweif: Band entlang eines Pfads, runder Kopf, kein Lichtpunkt, läuft nach hinten aus. */
+/** Der Schweif: kein Körper, sondern eine flache Lichtspur. Heller, runder Kopf,
+ *  nach hinten läuft sie schmal und transparent aus; daneben ziehen feine
+ *  Geschwindigkeitsstreifen. Immer zur Kamera gedreht, wirft keinen Schatten. */
 export const makeSchweif = (scene, points, R = 0.017) => {
   const path = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), false, 'centripetal');
-  const PATH_LEN = path.getLength();
-  const SEG = 220;
-  const RAD = 10;
-  const sGeo = new THREE.BufferGeometry();
-  const sPos = new Float32Array((SEG + 1) * RAD * 3);
-  const sIdx = [];
-  for (let i = 0; i < SEG; i++)
-    for (let j = 0; j < RAD; j++) {
-      const a = i * RAD + j;
-      const b = i * RAD + ((j + 1) % RAD);
-      sIdx.push(a, b, a + RAD, b, b + RAD, a + RAD);
+  const SEG = 180;
+  const gold = new THREE.Color(C.gold);
+  const light = new THREE.Color('#f6d48a');
+  // Lagen: [seitlicher Versatz, Breite, Deckkraft, Start, Ende, Farbe, Exponent des Ausblendens]
+  const LAYERS = [
+    {off: 0, w: 1.25, a: 1, from: 0, to: 1, col: gold, pow: 1.7, cap: true},
+    {off: 0.3, w: 0.3, a: 0.6, from: 0.35, to: 0.9, col: light, pow: 2.2},
+    {off: 1.5, w: 0.16, a: 0.55, from: 0.02, to: 0.86, col: gold, pow: 1.1},
+    {off: -1.35, w: 0.2, a: 0.5, from: 0.12, to: 0.9, col: gold, pow: 1.2},
+    {off: -2.3, w: 0.1, a: 0.35, from: 0.2, to: 0.74, col: light, pow: 1.0},
+    {off: 2.4, w: 0.1, a: 0.3, from: 0.3, to: 0.8, col: light, pow: 1.0},
+  ];
+  const N = (SEG + 1) * 2;
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(LAYERS.length * N * 3);
+  const col = new Float32Array(LAYERS.length * N * 4);
+  const idx = [];
+  LAYERS.forEach((_, l) => {
+    for (let i = 0; i < SEG; i++) {
+      const a = l * N + i * 2;
+      idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
     }
-  sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
-  sGeo.setIndex(sIdx);
-  const schweif = new THREE.Mesh(sGeo, new THREE.MeshStandardMaterial({color: C.gold, emissive: C.gold, emissiveIntensity: 0.38, roughness: 0.38, metalness: 0.25}));
-  schweif.castShadow = true;
-  schweif.frustumCulled = false;
-  scene.add(schweif);
+  });
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 4));
+  geo.setIndex(idx);
+  const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide}));
+  mesh.frustumCulled = false;
+  mesh.renderOrder = 10;
+  scene.add(mesh);
+  // Runder Kopf als eigene Scheibe: bleibt rund, egal wie lang der Pfad ist.
+  const tip = new THREE.Mesh(new THREE.CircleGeometry(R * 1.25, 40), new THREE.MeshBasicMaterial({color: C.gold, transparent: true, depthWrite: false}));
+  tip.renderOrder = 11;
+  scene.add(tip);
   const pt = new THREE.Vector3();
   const tg = new THREE.Vector3();
-  const nrm = new THREE.Vector3();
-  const bin = new THREE.Vector3();
-  const UP = new THREE.Vector3(0, 1, 0);
-  const SIDE = new THREE.Vector3(0, 0, 1);
+  const side = new THREE.Vector3();
+  const view = new THREE.Vector3();
   const drawSchweif = (tail, head) => {
     const span = head - tail;
-    schweif.visible = span > 0.002;
-    if (!schweif.visible) return;
-    const lenM = span * PATH_LEN;
-    for (let i = 0; i <= SEG; i++) {
-      const f = i / SEG; // 0 = Ende, 1 = Kopf
-      const u = tail + span * f;
-      path.getPointAt(u, pt);
-      path.getTangentAt(u, tg);
-      const ref = Math.abs(tg.y) > 0.9 ? SIDE : UP;
-      nrm.crossVectors(tg, ref).normalize();
-      bin.crossVectors(tg, nrm).normalize();
-      const dHead = (1 - f) * lenM; // Meter bis zum Kopf
-      const cap = dHead < R ? Math.sqrt(Math.max(0, 1 - Math.pow(1 - dHead / R, 2))) : 1;
-      const taper = Math.pow(clamp01(f / 0.72), 0.8);
-      const r = R * cap * (0.12 + 0.88 * taper);
-      for (let j = 0; j < RAD; j++) {
-        const a = (j / RAD) * Math.PI * 2;
-        const o = (i * RAD + j) * 3;
-        sPos[o] = pt.x + (nrm.x * Math.cos(a) + bin.x * Math.sin(a)) * r;
-        sPos[o + 1] = pt.y + (nrm.y * Math.cos(a) + bin.y * Math.sin(a)) * r;
-        sPos[o + 2] = pt.z + (nrm.z * Math.cos(a) + bin.z * Math.sin(a)) * r;
+    mesh.visible = span > 0.002;
+    tip.visible = mesh.visible;
+    if (!mesh.visible) return;
+    const cam = scene.userData.camera;
+    path.getPointAt(Math.min(1, head), tip.position);
+    tip.quaternion.copy(cam.quaternion);
+    const lenM = span * path.getLength();
+    LAYERS.forEach((L, l) => {
+      for (let i = 0; i <= SEG; i++) {
+        const g = i / SEG; // 0 = Ende der Lage, 1 = ihr vorderes Ende
+        const f = L.from + (L.to - L.from) * g; // Lage auf dem ganzen Schweif
+        const u = tail + span * f;
+        path.getPointAt(u, pt);
+        path.getTangentAt(u, tg);
+        view.copy(cam.position).sub(pt);
+        side.crossVectors(tg, view).normalize();
+        const dHead = (1 - f) * lenM;
+        const cap = L.cap ? 1 : Math.sin(Math.PI * Math.min(1, g * 1.02)) ** 0.6;
+        const wHalf = R * L.w * cap * (0.03 + 0.97 * Math.pow(f, 1.5));
+        const alpha = L.a * Math.pow(f, L.pow) * (L.cap ? 1 : Math.sin(Math.PI * g));
+        const ox = side.x * R * L.off * (0.35 + 0.65 * f);
+        const oy = side.y * R * L.off * (0.35 + 0.65 * f);
+        const oz = side.z * R * L.off * (0.35 + 0.65 * f);
+        for (let k = 0; k < 2; k++) {
+          const sgn = k ? 1 : -1;
+          const o = (l * N + i * 2 + k) * 3;
+          pos[o] = pt.x + ox + side.x * wHalf * sgn;
+          pos[o + 1] = pt.y + oy + side.y * wHalf * sgn;
+          pos[o + 2] = pt.z + oz + side.z * wHalf * sgn;
+          const c = (l * N + i * 2 + k) * 4;
+          col[c] = L.col.r;
+          col[c + 1] = L.col.g;
+          col[c + 2] = L.col.b;
+          col[c + 3] = alpha;
+        }
       }
-    }
-    sGeo.attributes.position.needsUpdate = true;
-    sGeo.computeVertexNormals();
+    });
+    geo.attributes.position.needsUpdate = true;
+    geo.attributes.color.needsUpdate = true;
   };
 
   drawSchweif.path = path;
