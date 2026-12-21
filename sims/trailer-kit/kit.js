@@ -8,7 +8,13 @@ import serifUrl from '@fontsource/ibm-plex-serif/files/ibm-plex-serif-latin-500-
 import monoUrl from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2';
 import handUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2';
 import {COMPASS} from '../../src/brand/tokens.gen.ts';
-import figureBackUrl from './art/figure-back.png';
+import figurePetrolUrl from './art/figure-back.png';
+import figureGoldUrl from './art/figure-back-gold.png';
+import figureNeutralUrl from './art/figure-back-neutral.png';
+
+// Farbrollen des Pullovers (Festlegung 2026-12-21): Petrol = Ausgangslage,
+// Gold = CompliHub360 arbeitet bzw. die Lösung ist da, Neutral = Fachperson/Anbieter.
+const FIGURE = {petrol: figurePetrolUrl, gold: figureGoldUrl, neutral: figureNeutralUrl};
 
 export {THREE, RoundedBoxGeometry};
 const P = COMPASS.primitives;
@@ -258,19 +264,28 @@ export const createStage = async ({drawScreen, props = true} = {}) => {
 
 /** Die Anbieter-Figur von hinten am Schreibtisch. Dreht sich zur Kamera und
  *  blendet aus, sobald die Kamera an ihr vorbei ist. */
-export const addBackFigure = async (stage, FIG = {x: 0.08, z: 1.5}) => {
+export const addBackFigure = async (stage, {role = 'petrol', to, FIG = {x: 0.08, z: 1.5}} = {}) => {
   // Bildmaße: Scheitel bei y=115, Boden bei y=1030 von 1152 → Sitzhöhe 1,62 m.
   const BODY_H = (1152 * 1.62) / 915;
-  const body = cutout(await loadTex(figureBackUrl), BODY_H * 0.75, BODY_H);
-  body.geometry.translate(0, BODY_H / 2 - ((1152 - 1030) / 915) * 1.62, 0);
-  body.position.set(FIG.x, 0, FIG.z);
-  stage.scene.add(body);
-  return (camPos, t = 0) => {
-    body.rotation.y = Math.atan2(camPos.x - FIG.x, camPos.z - FIG.z) * 0.85;
+  const make = async (r, dz) => {
+    const body = cutout(await loadTex(FIGURE[r]), BODY_H * 0.75, BODY_H);
+    body.geometry.translate(0, BODY_H / 2 - ((1152 - 1030) / 915) * 1.62, 0);
+    body.position.set(FIG.x, 0, FIG.z + dz);
+    stage.scene.add(body);
+    return body;
+  };
+  const a = await make(role, 0);
+  // Zweite Rolle für einen weichen Farbwechsel (mix 0 → 1), liegt knapp davor.
+  const b = to ? await make(to, 0.002) : null;
+  return (camPos, mix = 0) => {
     const seen = clamp01((camPos.z - (FIG.z + 0.12)) / 0.25);
-    body.material.opacity = seen;
-    body.visible = seen > 0.01;
-    body.castShadow = seen > 0.6;
+    for (const [body, o] of [[a, 1], [b, mix]]) {
+      if (!body) continue;
+      body.rotation.y = Math.atan2(camPos.x - FIG.x, camPos.z - FIG.z) * 0.85;
+      body.material.opacity = seen * o;
+      body.visible = seen * o > 0.01;
+      body.castShadow = seen > 0.6 && body === a;
+    }
   };
 };
 
