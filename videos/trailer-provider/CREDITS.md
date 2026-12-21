@@ -31,3 +31,7 @@ Die Figuren gelten für beide Trailer (Provider und Partner). Gezeichnet werden 
   keine realistische Darstellung eines Menschen.
 - `figure.py` / `figure.glb` (Blender-Figur) bleiben als Alternative im Ordner,
   die Szene lädt sie nicht mehr.
+
+## Figuren-Set v1 (2026-12-21)
+
+Acht illustrierte Posen (Mann, Frau: stehend mit Tablet, erklärend, sitzend im Profil, sitzend von hinten) in `sims/trailer-kit/art/set/`. Erzeugt mit ElevenLabs Creative, Modell `gemini-nano-banana-3`, Flow `7QvRh6IG3RmueXrndLfD` (Referenzknoten Mann `xlb5qczXirl0pJiFiX6d`, Frau `MDkNr0T9rtdm3aBrYI1e`), weiß freigestellt. „mann-sitzend-ruecken“ ist die Figur der P4-Probe. Stilisierte, erfundene Figuren. Kopie für andere Flächen: Projektdateien `figuren-set/v1/`.
