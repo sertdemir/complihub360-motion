@@ -330,6 +330,7 @@ export const makeSchweif = (scene, points, R = 0.017) => {
     sGeo.computeVertexNormals();
   };
 
+  drawSchweif.path = path;
   return drawSchweif;
 };
 

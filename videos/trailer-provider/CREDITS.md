@@ -35,3 +35,5 @@ Die Figuren gelten für beide Trailer (Provider und Partner). Gezeichnet werden 
 ## Figuren-Set v1 (2026-12-21)
 
 Acht illustrierte Posen (Mann, Frau: stehend mit Tablet, erklärend, sitzend im Profil, sitzend von hinten) in `sims/trailer-kit/art/set/`. Erzeugt mit ElevenLabs Creative, Modell `gemini-nano-banana-3`, Flow `7QvRh6IG3RmueXrndLfD` (Referenzknoten Mann `xlb5qczXirl0pJiFiX6d`, Frau `MDkNr0T9rtdm3aBrYI1e`), weiß freigestellt. „mann-sitzend-ruecken“ ist die Figur der P4-Probe. Stilisierte, erfundene Figuren. Kopie für andere Flächen: Projektdateien `figuren-set/v1/`.
+
+Nachtrag 2026-12-21: drei Farbrollen des Pullovers (Petrol = Ausgangslage, Gold = CompliHub360 arbeitet bzw. Lösung, Neutral = Fachperson/Anbieter) in `sims/trailer-kit/art/set/<petrol|gold|neutral>/`. Gold und Neutral sind deterministisch umgefärbt (`scripts/figuren/tint.py`), nicht neu erzeugt.
