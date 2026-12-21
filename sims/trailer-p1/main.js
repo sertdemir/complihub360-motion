@@ -36,7 +36,7 @@ const drawCard = (g, w, h) => {
 const setup = async () => {
   const stage = await createStage({drawScreen});
   const join = stage.card(CARD.w, CARD.h, canvasTex(CARD.tw, CARD.th, drawCard), [CARD.x, CARD.y, 0], CARD.lift);
-  const figure = await addBackFigure(stage);
+  const figure = await addBackFigure(stage, {role: 'neutral'});
 
   // Ring um den Knopf, davor der Anflug über die Schulter.
   const bx = CARD.x + ((BTN.x + BTN.w / 2) / CARD.tw - 0.5) * CARD.w;

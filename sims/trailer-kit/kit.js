@@ -118,10 +118,10 @@ export const loadTex = async (url) => {
   return t;
 };
 /** Illustration als unbeleuchtete Ebene; der Schatten kommt über den Alphakanal. */
-export const cutout = (tex, w, h) => {
+export const cutout = (tex, w, h, clip) => {
   const m = new THREE.Mesh(
     new THREE.PlaneGeometry(w, h),
-    new THREE.MeshBasicMaterial({map: tex, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide}),
+    new THREE.MeshBasicMaterial({map: tex, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide, ...(clip ? {clippingPlanes: clip, clipShadows: true} : {})}),
   );
   m.castShadow = true;
   return m;
@@ -187,28 +187,32 @@ export const createStage = async ({drawScreen, props = true} = {}) => {
   const floor = add(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({opacity: 0.1}), [0, 0, 0], {cast: false});
   floor.rotation.x = -Math.PI / 2;
 
+  // Schreibtisch, Monitor und Requisiten hängen in einer Gruppe, damit eine Szene sie ausblenden kann.
+  const desk = new THREE.Group();
+  scene.add(desk);
+  const addD = (geo, material, pos, opt = {}) => add(geo, material, pos, {parent: desk, ...opt});
   // Schreibtisch
-  add(new RoundedBoxGeometry(3.3, 0.06, 1.7, 5, 0.025), mat('#fbfcfb'), [0.05, DESK - 0.03, 0.25]);
-  for (const x of [-1.4, 1.5]) add(new RoundedBoxGeometry(0.06, DESK - 0.06, 1.3, 3, 0.02), mat(C.petrolSoft), [x, (DESK - 0.06) / 2, 0.25]);
+  addD(new RoundedBoxGeometry(3.3, 0.06, 1.7, 5, 0.025), mat('#fbfcfb'), [0.05, DESK - 0.03, 0.25]);
+  for (const x of [-1.4, 1.5]) addD(new RoundedBoxGeometry(0.06, DESK - 0.06, 1.3, 3, 0.02), mat(C.petrolSoft), [x, (DESK - 0.06) / 2, 0.25]);
 
   // Monitor
-  add(new RoundedBoxGeometry(SCREEN.w + 0.07, SCREEN.h + 0.07, 0.05, 5, 0.022), mat(C.petrolDeep), [0, SCREEN.y, -0.03]);
-  add(new RoundedBoxGeometry(0.16, 0.34, 0.05, 3, 0.02), mat(C.petrolDeep), [0, 0.92, -0.08]);
-  add(new RoundedBoxGeometry(0.6, 0.025, 0.3, 4, 0.012), mat(C.petrolDeep), [0, DESK + 0.012, -0.06]);
+  addD(new RoundedBoxGeometry(SCREEN.w + 0.07, SCREEN.h + 0.07, 0.05, 5, 0.022), mat(C.petrolDeep), [0, SCREEN.y, -0.03]);
+  addD(new RoundedBoxGeometry(0.16, 0.34, 0.05, 3, 0.02), mat(C.petrolDeep), [0, 0.92, -0.08]);
+  addD(new RoundedBoxGeometry(0.6, 0.025, 0.3, 4, 0.012), mat(C.petrolDeep), [0, DESK + 0.012, -0.06]);
   const screenMat = new THREE.MeshStandardMaterial({map: canvasTex(1920, 1080, drawScreen), roughness: 1});
-  add(new THREE.PlaneGeometry(SCREEN.w, SCREEN.h), screenMat, [0, SCREEN.y, 0.001], {cast: false});
+  addD(new THREE.PlaneGeometry(SCREEN.w, SCREEN.h), screenMat, [0, SCREEN.y, 0.001], {cast: false});
 
   if (props) {
-    add(new RoundedBoxGeometry(0.62, 0.02, 0.2, 3, 0.009), mat(C.mist), [-0.38, DESK + 0.01, 0.78]);
-    const cup = add(new THREE.CylinderGeometry(0.045, 0.038, 0.1, 32), mat(C.petrol), [-1.02, DESK + 0.05, 0.5]);
-    add(new THREE.TorusGeometry(0.028, 0.008, 10, 24), mat(C.petrol), [-0.055, 0, 0], {parent: cup});
-    add(new THREE.CylinderGeometry(0.09, 0.07, 0.16, 32), mat(C.paper), [1.3, DESK + 0.08, -0.12]);
+    addD(new RoundedBoxGeometry(0.62, 0.02, 0.2, 3, 0.009), mat(C.mist), [-0.38, DESK + 0.01, 0.78]);
+    const cup = addD(new THREE.CylinderGeometry(0.045, 0.038, 0.1, 32), mat(C.petrol), [-1.02, DESK + 0.05, 0.5]);
+    addD(new THREE.TorusGeometry(0.028, 0.008, 10, 24), mat(C.petrol), [-0.055, 0, 0], {parent: cup});
+    addD(new THREE.CylinderGeometry(0.09, 0.07, 0.16, 32), mat(C.paper), [1.3, DESK + 0.08, -0.12]);
     [
       [0, 0.3, 0, 0.13],
       [-0.1, 0.2, 0.03, 0.1],
       [0.11, 0.22, -0.02, 0.105],
       [0.02, 0.43, 0.02, 0.085],
-    ].forEach(([x, y, z, r]) => add(new THREE.SphereGeometry(r, 24, 18), mat(C.petrol), [1.3 + x, DESK + y, -0.12 + z]));
+    ].forEach(([x, y, z, r]) => addD(new THREE.SphereGeometry(r, 24, 18), mat(C.petrol), [1.3 + x, DESK + y, -0.12 + z]));
   }
 
   /** Karte als echter Körper, der sich aus dem Bildschirm löst. */
@@ -259,7 +263,7 @@ export const createStage = async ({drawScreen, props = true} = {}) => {
     return camPos;
   };
 
-  return {app, renderer, scene, camera, add, card, liftCard, screenOn, screenMat, fly, draw: () => renderer.render(scene, camera)};
+  return {app, renderer, scene, camera, desk, add, card, liftCard, screenOn, screenMat, fly, draw: () => renderer.render(scene, camera)};
 };
 
 /** Die Anbieter-Figur von hinten am Schreibtisch. Dreht sich zur Kamera und

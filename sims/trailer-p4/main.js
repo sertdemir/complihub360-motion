@@ -6,7 +6,7 @@ import {
   THREE, RoundedBoxGeometry, C, SANS, DESK, clamp01, easeInOut, prog, keyed, canvasTex, rr, label, mat,
   loadTex, cutout, createStage, addBackFigure, makeSchweif, makeCaptions, boot,
 } from '../trailer-kit/kit.js';
-import handUrl2 from './hand-writing.png';
+import handUrl2 from './hand-writing-gold.png';
 import TL from './timeline.json';
 
 const drawBooked = (g, w, h) => {
@@ -155,7 +155,8 @@ const setup = async () => {
   const padPoint = (px, py, out) =>
     padGroup.localToWorld(out.set((px / 800 - 0.5) * (PAD.w - 0.01), 0.018, (py / 1080 - 0.5) * (PAD.h - 0.01)));
 
-  const figure = await addBackFigure(stage);
+  // Farbrolle: Grau bis zur gebuchten Beratung, dann Gold (Entscheidung 2026-12-21).
+  const figure = await addBackFigure(stage, {role: 'neutral', to: 'gold'});
   // Schreibende Hand: liegt flach über dem Block, Stiftspitze im Ursprung.
   const HAND = 0.4;
   const hand = cutout(await loadTex(handUrl2), HAND, HAND);
@@ -212,7 +213,7 @@ const setup = async () => {
     handGroup.rotation.y = -0.92 + Math.sin(t * 34) * (hover ? 0 : 0.012);
 
     drawSchweif(keyed(TL.schweif.tail, t), keyed(TL.schweif.head, t));
-    figure(stage.fly(TL.camera, t));
+    figure(stage.fly(TL.camera, t), easeInOut(prog(t, TL.booked + 0.3, 1.4)));
     captions(t);
     stage.draw();
   };
