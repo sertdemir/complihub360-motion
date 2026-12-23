@@ -37,6 +37,27 @@ def score(mix, tl):
     ])
     mix.put_stereo(0, *pad(dur, [(0, DM), (s["s4"] - 0.1, DMAJ), (s["s5"], ROOM), (s["s6"], DMAJ), (e["iris"], END)], volume=volume), gain=0.03)
 
+    # Puls: nachts tickt die Uhr und wird schneller, mit dem Tag kommt Bewegung
+    t, k = 0.6, 0
+    while t < e["swoosh"] - 0.7:
+        u = t / e["swoosh"]
+        put(t, click(1250 if k % 2 else 950, dur=0.035), 0.085 + 0.06 * u, pan=-0.25 if k % 2 else 0.25)
+        if k % 4 == 0:
+            put(t, pop(95, 55, dur=0.16), 0.1 + 0.1 * u)
+        t += 0.52 - 0.3 * u
+        k += 1
+    ARP = [293.66, 369.99, 440.0, 587.33, 440.0, 369.99, 293.66, 220.0]
+    t, k = s["s4"] + 0.5, 0
+    while t < e["iris"]:
+        soft = 0.55 if s["s5"] <= t < s["s6"] else 1.0
+        put(t, blip(ARP[k % 8] * (2 if k % 16 >= 8 else 1), dur=0.3, tau=0.09), 0.075 * soft, pan=0.3 if k % 2 else -0.3)
+        if k % 2 == 0:
+            put(t, pop(110, 60, dur=0.16), 0.15 * soft)
+        if k % 4 == 2:
+            put(t, click(2400, dur=0.03), 0.06 * soft)
+        t += 0.24
+        k += 1
+
     # Szene 1: Lampe an, Titel
     put(0.5, click(900, dur=0.07), 0.3)
     put(e["title"], blip(293.66, dur=0.8, tau=0.3), 0.14)

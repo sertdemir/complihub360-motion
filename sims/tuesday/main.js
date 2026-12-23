@@ -462,7 +462,7 @@ const setup = async () => {
     b.position.set(ROW[i], 0, 0);
     return b;
   });
-  const ring = mesh(new THREE.TorusGeometry(0.42, 0.018, 12, 64), new THREE.MeshBasicMaterial({color: C.gold, transparent: true, opacity: 0}), [ROW[1], 0.26, 0.2], s4, {cast: false, receive: false});
+  const ring = mesh(new THREE.TorusGeometry(0.3, 0.012, 12, 64), new THREE.MeshBasicMaterial({color: C.gold, transparent: true, opacity: 0}), [ROW[1], 0.26, 0.2], s4, {cast: false, receive: false});
   const cardTex = (kicker, draw) => paperTex(840, 540, (g, w, h) => {
     g.fillStyle = C.gold;
     g.beginPath();
@@ -523,6 +523,12 @@ const setup = async () => {
     return g;
   });
 
+  const BITS = 90;
+  const bitMesh = new THREE.InstancedMesh(new RoundedBoxGeometry(0.06, 0.02, 0.06, 2, 0.006), std(C.gold, {roughness: 0.5}), BITS);
+  bitMesh.frustumCulled = false;
+  bitMesh.castShadow = true;
+  s4.add(bitMesh);
+
   // ─── Szene 5: zwei Stühle im goldenen Tag ──────────────────────────────────
   const s5 = group();
   face(6.4, 3.0, canvasTex(1280, 600, (g, w, h) => {
@@ -565,6 +571,8 @@ const setup = async () => {
     d.textContent = text;
     return d;
   });
+  const ticker = layer(`inset:6.5% 5% auto auto;color:#fff;font:500 1.05vw ${MONO};letter-spacing:0.16em;text-align:right;line-height:1.7;`, '<div style="opacity:.55">CASE FILE · TUESDAY</div><div id="tk" style="font-size:1.7vw;letter-spacing:0.08em"></div>');
+  const tk = ticker.querySelector('#tk');
   const caption = makeCaptions(app, TL.lines, TL.voFile.at.map((at, i) => ({at, len: TL.voFile.cuts[i][1] - TL.voFile.cuts[i][0]})));
   const end = layer(`background:radial-gradient(circle at 50% 42%, #0a6052 0%, ${C.petrol} 55%);display:flex;align-items:center;justify-content:center;visibility:hidden;`);
   const MW = 40.594, MH = 40.018, WW = 101, WH = 20.701, GAP = 8;
@@ -588,12 +596,13 @@ const setup = async () => {
   const camPos = new THREE.Vector3();
   const camLook = new THREE.Vector3();
   const M = new THREE.Object3D();
+  const A0 = E.ask[0];
   const SPOT = {
-    x: [[0, 1.15], [3.0, 1.15], [5.2, 0], [S.s2, 0], [10.6, 0], [11.6, -1.3], [15.6, -1.3], [16.8, -0.4], [21.2, 0.4], [23.6, 0.2], [28.6, 0.2], [E.ask[0] - 0.15, 0.2], [E.ask[0], -1.3], [E.ask[1] - 0.12, -1.3], [E.ask[1], 0], [E.ask[2] - 0.12, 0], [E.ask[2], 1.3], [E.rise, 1.3], [E.rise + 1.6, 0]],
-    y: [[0, 1.75], [3.0, 1.75], [5.2, 0.7], [S.s2, 0.4], [E.rise, 0.4], [E.rise + 1.6, 0]],
-    z: [[0, -1.2], [5.2, -0.7], [S.s2, -0.4], [16.4, -0.4], [17.4, 0.2], [E.ask[0] - 0.3, 0.1], [E.ask[0], -0.4], [E.rise, -0.4], [E.rise + 2, 0.7]],
-    angle: [[0, 0.2], [3.0, 0.2], [5.2, 0.5], [S.s2, 0.46], [10.6, 0.46], [11.6, 0.26], [15.6, 0.26], [16.8, 0.44], [E.ask[0] - 0.3, 0.44], [E.ask[0], 0.2], [E.rise, 0.2], [E.rise + 2, 0.62]],
-    power: [[0, 0], [0.5, 1], [E.dim, 1], [E.dim + 1.4, 0.55]],
+    x: [[0, 1.15], [2.2, 1.15], [3.8, 0], [S.s2, 0], [E.stamp1 - 1.2, 0], [E.stamp1 - 0.7, -1.3], [E.quoteOut, -1.3], [E.tueIn + 0.5, -0.5], [E.tueGone, 0.5], [E.wedWait, -0.3], [A0 - 0.15, -0.3], [A0, -1.3], [E.ask[1] - 0.12, -1.3], [E.ask[1], 0], [E.ask[2] - 0.12, 0], [E.ask[2], 1.3], [E.rise, 1.3], [E.rise + 1.2, 0]],
+    y: [[0, 1.75], [2.2, 1.75], [3.8, 0.7], [S.s2, 0.4], [E.rise, 0.4], [E.rise + 1.2, 0]],
+    z: [[0, -1.2], [3.8, -0.7], [S.s2, -0.4], [E.tueIn, -0.4], [E.tueIn + 0.6, 0.2], [A0 - 0.3, 0.1], [A0, -0.4], [E.rise, -0.4], [E.rise + 1.5, 0.7]],
+    angle: [[0, 0.2], [2.2, 0.2], [3.8, 0.5], [S.s2, 0.46], [E.stamp1 - 1.2, 0.46], [E.stamp1 - 0.7, 0.3], [E.quoteOut, 0.3], [E.tueIn + 0.5, 0.46], [A0 - 0.3, 0.46], [A0, 0.2], [E.rise, 0.2], [E.rise + 1.5, 0.62]],
+    power: [[0, 0], [0.4, 1], [E.dim, 1], [E.dim + 1.2, 0.6]],
   };
   const TUE_A = [-3.6, 0, 0.75], TUE_B = [-1.25, 0, 0.6], TUE_C = [4.4, 0, 0.9];
   const WED_A = [-3.6, 0, 0.75], WED_B = [-0.62, 0, 0.6];
@@ -615,11 +624,12 @@ const setup = async () => {
     nightFill.intensity = day ? 0 : 0.5;
 
     // Kamera
-    const keys = TL.camera[sc];
+    const keys = TL.shots.findLast((x) => t >= x.from).keys;
     hermite(keys, 'pos', t, camPos);
     hermite(keys, 'look', t, camLook);
     camPos.x += Math.sin(t * 0.55) * 0.014;
     camPos.y += Math.sin(t * 0.43 + 1) * 0.01;
+    for (const at of [E.stamp1 + 0.14, E.stamp2 + 0.14, E.drop + 0.5]) if (t > at) camPos.y += Math.exp(-(t - at) * 8) * Math.sin((t - at) * 40) * 0.035;
     const dbg = window.__SIM_CONFIG?.cam;
     if (dbg) {
       camPos.set(...dbg.pos);
@@ -641,7 +651,7 @@ const setup = async () => {
         b.position.y = 0;
         b.rotation.y = (i - 2) * -0.05 + Math.sin(t * 0.8 + i) * 0.01;
         // die Nachbarn rücken einmal unruhig zur Lücke hin
-        if (i === 0 || i === 2) jump(b, t, 5.6 + (i === 2 ? 0.25 : 0), 0.07, 0.36);
+        if (i === 0 || i === 2) jump(b, t, E.title + 0.5 + (i === 2 ? 0.2 : 0), 0.07, 0.36);
       });
     }
     title.style.opacity = sc === 's1' ? easeOut(prog(t, E.title, 0.7)) : 0;
@@ -751,6 +761,7 @@ const setup = async () => {
             jump(b, t, E.time, 0.2, 0.5);
           } else {
             jump(b, t, E.drop + 0.5 + Math.abs(i - 1) * 0.09, 0.2 - Math.abs(i - 1) * 0.035, 0.46);
+            jump(b, t, E.time + 0.12 + Math.abs(i - 1) * 0.1, 0.16, 0.44);
             b.rotation.y = -Math.sign(i - 1) * 0.12 * easeInOut(prog(t, E.drop + 1.2, 0.5)) * (1 - easeInOut(prog(t, E.drop + 3.2, 0.6)));
           }
           b.position.y += Math.sin(t * 1.7 + i * 1.3) * 0.004;
@@ -766,6 +777,20 @@ const setup = async () => {
           b.position.y += Math.sin(k * Math.PI) * 0.25;
         }
       });
+      for (let i = 0; i < BITS; i++) {
+        const at = i < 60 ? E.drop + 0.5 : E.time + 0.3;
+        const u = t - at;
+        const a = rnd(i, 11) * Math.PI * 2;
+        const sp = 0.7 + rnd(i, 12) * 1.5;
+        const vy = 2.6 + rnd(i, 13) * 2.4;
+        const y = 0.3 + vy * u - 2.6 * u * u;
+        M.position.set(ROW[1] + Math.cos(a) * sp * u, Math.max(0.012, y), Math.sin(a) * sp * u * 0.7 + 0.15);
+        M.rotation.set(y > 0.02 ? u * 7 * rnd(i, 14) : 0, u * 5 * rnd(i, 15), y > 0.02 ? u * 6 * rnd(i, 16) : 0);
+        M.scale.setScalar(six || u < 0 ? 0.0001 : Math.max(0.0001, 1 - prog(u, 2.2, 1.2)));
+        M.updateMatrix();
+        bitMesh.setMatrixAt(i, M.matrix);
+      }
+      bitMesh.instanceMatrix.needsUpdate = true;
       const rk = prog(t, E.time + 0.2, 0.9);
       ring.material.opacity = six ? 0 : Math.sin(rk * Math.PI) * 0.7;
       ring.scale.setScalar(0.8 + rk * 1.6);
@@ -813,6 +838,14 @@ const setup = async () => {
     $('lg-word').style.opacity = k(0.45);
     $('lg-claim').style.opacity = k(0.95);
 
+    ticker.style.opacity = t < S.s4 ? prog(t, 0.6, 0.5) * (1 - prog(t, E.swoosh, 0.4)) : 0;
+    if (t >= E.days) tk.textContent = 'DAY 7 – 10';
+    else {
+      const u = Math.pow(clamp01((t - S.s2) / (E.days - S.s2)), 1.5);
+      const min = 544 + u * (6 * 1440 + 400);
+      const p2 = (x) => String(Math.floor(x)).padStart(2, '0');
+      tk.textContent = `DAY ${1 + Math.floor(min / 1440)} · ${p2((min % 1440) / 60)}:${p2(min % 60)}`;
+    }
     caption(t);
     renderer.render(scene, camera);
   };
