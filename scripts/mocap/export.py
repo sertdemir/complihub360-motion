@@ -34,11 +34,12 @@ out['run']=loop(clip('09_01'))
 out['stop']=clip('16_08')
 out['jump']=clip('13_40')
 out['start']=clip('127_03')
+out['walk']=loop(clip('08_01'))
 res={'joints':list(J)}
 for k,c in out.items():
     res[k]={'n':len(c['x']),'x':np.round(c['x'],4).tolist(),'y':np.round(c['y'],4).tolist(),'z':np.round(c['z'],3).tolist(),'hx':np.round(c['hx'],4).tolist()}
     print(k,len(c['x']),'speed/s %.2f'%((c['hx'][-1]-c['hx'][0])/len(c['hx'])*60), 'hipY %.2f-%.2f'%(c['y'][:,0].min(),c['y'][:,0].max()), c.get('period'))
-json.dump(res,open('/home/user/complihub360-motion/sims/chase/mocap.json','w'),separators=(',',':'))
+json.dump(res,open('/home/user/complihub360-motion/sims/trailer-kit/mocap.json','w'),separators=(',',':'))
 # Debug-Strichbild
 from PIL import Image, ImageDraw
 B=[('hip','sp3'),('sp3','neck'),('neck','top'),('shR','elR'),('elR','wrR'),('shL','elL'),('elL','wrL'),('hjR','knR'),('knR','anR'),('anR','teR'),('hjL','knL'),('knL','anL'),('anL','teL')]
