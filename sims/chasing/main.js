@@ -10,6 +10,22 @@ import {CLAIM, MARK_ARC, MARK_ARC_LOWER, MARK_SWOOSH, WORDMARK_GOLD, WORDMARK_IN
 import {globusPfad, RUHE_LAENGE, UMLAUF_SEKUNDEN} from '../../src/brand/globe-spin.ts';
 import {C, clamp01, easeInOut, easeOut, prog, loadFont, boot} from '../trailer-kit/kit.js';
 import TL from './timeline.json';
+import kopfUrl from '../trailer-kit/art/rig/mann/kopf.png';
+import rumpfUrl from '../trailer-kit/art/rig/mann/rumpf.png';
+import oberarmUrl from '../trailer-kit/art/rig/mann/oberarm.png';
+import unterarmUrl from '../trailer-kit/art/rig/mann/unterarm.png';
+import oberschenkelUrl from '../trailer-kit/art/rig/mann/oberschenkel.png';
+import unterschenkelUrl from '../trailer-kit/art/rig/mann/unterschenkel.png';
+// Originalteile aus dem Figuren-Set: Rahmen im Teile-Bogen, Anfangs- und Endgelenk (Bogen-Pixel)
+const SET = {
+  kopf: {url: kopfUrl, box: [298, 38, 460, 253], a: [372, 222], b: [372, 40]},
+  rumpf: {url: rumpfUrl, box: [525, 28, 675, 392], a: [600, 350], b: [592, 74], sh: [586, 120]},
+  oberarm: {url: oberarmUrl, box: [737, 58, 863, 248], a: [781, 102], b: [783, 232]},
+  unterarm: {url: unterarmUrl, box: [887, 161, 1047, 392], a: [927, 203], b: [988, 306]},
+  oberschenkel: {url: oberschenkelUrl, box: [316, 366, 429, 632], a: [372, 418], b: [372, 588]},
+  unterschenkel: {url: unterschenkelUrl, box: [553, 455, 696, 730], a: [603, 502], b: [600, 690]},
+};
+const USE_SET = new URLSearchParams(location.search).get('set') !== '0';
 import MC from '../trailer-kit/mocap.json';
 
 const E = TL.ev;
@@ -115,6 +131,7 @@ const makeActor = ({x0, t0 = 0, dir0 = 1, flips = []}) => {
 };
 
 const setup = async () => {
+  await Promise.all(Object.values(SET).map((p) => new Promise((res, rej) => { p.img = new Image(); p.img.onload = res; p.img.onerror = rej; p.img.src = p.url; })));
   await Promise.all([loadFont('IBM Plex Serif', serifUrl, {weight: '500'}), loadFont('IBM Plex Serif', serifBoldUrl, {weight: '600'}), loadFont('IBM Plex Mono', monoUrl, {weight: '500'})]);
   const app = document.getElementById('app');
   app.style.cssText = 'position:fixed;inset:0;background:#021a17;';
@@ -383,6 +400,69 @@ const setup = async () => {
       const top = [lerp(hip[0], hj[0], 0.6), hj[1] + 2];
       hull([top, lerp2(top, kn, 0.5), kn, lerp2(kn, an, 0.5), [an[0], an[1] - 6]], [41, 37, 31, 27, 23], col);
     };
+    if (o.img && USE_SET) {
+      // Originalteil so legen, dass Gelenk a auf A und Gelenk b auf B liegt; quer mit eigenem Maßstab
+      const part = (name, A, B, across, dark) => {
+        const P0 = SET[name], ax = P0.b[0] - P0.a[0], ay = P0.b[1] - P0.a[1], pl = Math.hypot(ax, ay);
+        const bl = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1;
+        g.save();
+        g.translate(A[0], A[1]);
+        g.rotate(Math.atan2(B[1] - A[1], B[0] - A[0]));
+        g.scale(bl / pl, across);
+        g.rotate(-Math.atan2(ay, ax));
+        if (dark) g.filter = 'brightness(0.74)';
+        g.drawImage(P0.img, P0.box[0] - P0.a[0], P0.box[1] - P0.a[1], P0.box[2] - P0.box[0], P0.box[3] - P0.box[1]);
+        g.restore();
+        return (q) => { // Bogen-Punkt in die Figur abbilden
+          const ca = Math.atan2(B[1] - A[1], B[0] - A[0]), cp = Math.atan2(ay, ax);
+          const dx = q[0] - P0.a[0], dy = q[1] - P0.a[1];
+          const u = (dx * Math.cos(cp) + dy * Math.sin(cp)) * (bl / pl), v = (-dx * Math.sin(cp) + dy * Math.cos(cp)) * across;
+          return [A[0] + u * Math.cos(ca) - v * Math.sin(ca), A[1] + u * Math.sin(ca) + v * Math.cos(ca)];
+        };
+      };
+      const S = 0.9;
+      const pel = lerp2(pt('hjL'), pt('hjR'), 0.5);
+      const sdir = [nk[0] - hip[0], nk[1] - hip[1]], sl = Math.hypot(sdir[0], sdir[1]) || 1;
+      const TOR = 0.36 * HP, nk2 = [pel[0] + (sdir[0] / sl) * TOR, pel[1] + (sdir[1] / sl) * TOR];
+      // Schulter aus dem Rumpfteil
+      const tca = Math.atan2(nk2[1] - pel[1], nk2[0] - pel[0]), R = SET.rumpf, rcp = Math.atan2(R.b[1] - R.a[1], R.b[0] - R.a[0]), rl = Math.hypot(R.b[0] - R.a[0], R.b[1] - R.a[1]);
+      const tmap = (q) => { const dx = q[0] - R.a[0], dy = q[1] - R.a[1]; const u = (dx * Math.cos(rcp) + dy * Math.sin(rcp)) * (TOR / rl), v = (-dx * Math.sin(rcp) + dy * Math.cos(rcp)) * S; return [pel[0] + u * Math.cos(tca) - v * Math.sin(tca), pel[1] + u * Math.sin(tca) + v * Math.cos(tca)]; };
+      const sh2 = tmap(R.sh);
+      const armI = (s, dark, tg, w) => {
+        const sh = pt('sh' + s), el0 = pt('el' + s), wr0 = pt('wr' + s);
+        let el = [sh2[0] + el0[0] - sh[0], sh2[1] + el0[1] - sh[1]], wr = [el[0] + wr0[0] - el0[0], el[1] + wr0[1] - el0[1]];
+        if (w > 0.001) {
+          const T = toL(tg), l1 = Math.hypot(el[0] - sh2[0], el[1] - sh2[1]) * 1.04, l2 = Math.hypot(wr[0] - el[0], wr[1] - el[1]) * 1.06;
+          const r = ik(sh2, [lerp(wr[0], T[0], w), lerp(wr[1], T[1], w)], Math.max(l1, 0.15 * HP), Math.max(l2, 0.14 * HP));
+          el = [lerp(el[0], r.el[0], w), lerp(el[1], r.el[1], w)]; wr = r.wr;
+        }
+        part('oberarm', sh2, el, S, dark);
+        part('unterarm', el, wr, S, dark);
+        const d = Math.hypot(wr[0] - el[0], wr[1] - el[1]) || 1;
+        return toW([wr[0] + ((wr[0] - el[0]) / d) * 26, wr[1] + ((wr[1] - el[1]) / d) * 26]);
+      };
+      const legI = (s, dark) => {
+        const hj = pt('hj' + s), kn = pt('kn' + s), an = pt('an' + s);
+        part('unterschenkel', kn, an, S, dark);
+        part('oberschenkel', [lerp(pel[0], hj[0], 0.5), hj[1]], kn, S, dark);
+      };
+      const handF = armI('L', true, hold.far, hold.wF);
+      legI('L', true);
+      legI('R', false);
+      const hu = [top[0] - hd[0], top[1] - hd[1]], hl = Math.hypot(hu[0], hu[1]) || 1;
+      const tilt = Math.atan2(hu[0], -hu[1]);
+      const hc = [nk2[0] + (hu[0] / hl) * 62 + 8, nk2[1] + (hu[1] / hl) * 62];
+      const look = o.look ?? [X + sg * 600, hc[1], 0];
+      const LL = toL(look);
+      const pitch = Math.atan2(LL[1] - hc[1], Math.max(40, LL[0] - hc[0]));
+      const ang = tilt * 0.45 + Math.max(-0.5, Math.min(0.5, pitch)) * 0.34 * (look[2] ?? 1);
+      const HS = 0.6 * 184, nb = [nk2[0] + 2, nk2[1] + 12];
+      part('kopf', nb, [nb[0] + Math.sin(ang) * HS, nb[1] - Math.cos(ang) * HS], 0.6, false);
+      part('rumpf', pel, nk2, S, false);
+      const handN = armI('R', false, hold.near, hold.wN);
+      g.restore();
+      return {X, ch: toW(lerp2(pel, nk2, 0.6)), top: toW([hc[0], hc[1] - 70]), hc: toW(hc), handN, handF, P};
+    }
     const handF = arm('L', pal.dark, hold.far, hold.wF);
     leg('L', pal.trouD, pal.shoeD);
     leg('R', pal.trou, pal.shoe);
@@ -850,7 +930,7 @@ const setup = async () => {
       sparkle(GX0, GROUND - 330, (t - E.land) / 0.7, 12, 240);
     }
     const pant = t > BRAKE2 + 0.6 ? 1 - 0.75 * sm((t - E.rumble) / 2) : 0;
-    const fig = figure(hero, t, {pal: PAL.hero, face: heroFace(t), hold, look, crouch: antic('hero'), pant, L});
+    const fig = figure(hero, t, {img: 1, pal: PAL.hero, face: heroFace(t), hold, look, crouch: antic('hero'), pant, L});
     if (mode === 'fly') block('TUE', boxC[0], boxC[1] + BH / 2, boxA);
     if (mode === 'run') hopper('TUE', boxC[0], t, 0.36, 120, -(E.escape + 0.5));
     drawWeek(true);
