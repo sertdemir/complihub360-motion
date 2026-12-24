@@ -17,6 +17,27 @@ import unterarmUrl from '../trailer-kit/art/rig/mann-clean/unterarm.png';
 import oberschenkelUrl from '../trailer-kit/art/rig/mann-clean/oberschenkel.png';
 import unterschenkelUrl from '../trailer-kit/art/rig/mann-clean/unterschenkel.png';
 // Originalteile aus dem Figuren-Set: Rahmen im Teile-Bogen, Anfangs- und Endgelenk (Bogen-Pixel)
+import mKopf1 from '../trailer-kit/art/rig/mann2/kopf-1.png';
+import mKopf2 from '../trailer-kit/art/rig/mann2/kopf-2.png';
+import mKopf3 from '../trailer-kit/art/rig/mann2/kopf-3.png';
+import mKopf4 from '../trailer-kit/art/rig/mann2/kopf-4.png';
+import mKopf5 from '../trailer-kit/art/rig/mann2/kopf-5.png';
+import mKopf6 from '../trailer-kit/art/rig/mann2/kopf-6.png';
+import mHand1 from '../trailer-kit/art/rig/mann2/hand-1.png';
+import mHand2 from '../trailer-kit/art/rig/mann2/hand-2.png';
+import mHand3 from '../trailer-kit/art/rig/mann2/hand-3.png';
+import mHand4 from '../trailer-kit/art/rig/mann2/hand-4.png';
+import mSchuh from '../trailer-kit/art/rig/mann2/schuh-1.png';
+import fRumpf from '../trailer-kit/art/rig/frau/rumpf.png';
+import fOberarm from '../trailer-kit/art/rig/frau/oberarm.png';
+import fUnterarm from '../trailer-kit/art/rig/frau/unterarm.png';
+import fOberschenkel from '../trailer-kit/art/rig/frau/oberschenkel.png';
+import fUnterschenkel from '../trailer-kit/art/rig/frau/unterschenkel.png';
+import fKopf1 from '../trailer-kit/art/rig/frau/kopf-1.png';
+import fKopf2 from '../trailer-kit/art/rig/frau/kopf-2.png';
+import fKopf3 from '../trailer-kit/art/rig/frau/kopf-3.png';
+import fKopf4 from '../trailer-kit/art/rig/frau/kopf-4.png';
+
 const SET = {
   kopf: {url: kopfUrl, box: [298, 38, 460, 253], a: [372, 222], b: [372, 40]},
   rumpf: {url: rumpfUrl, box: [525, 28, 675, 392], a: [600, 350], b: [592, 74], sh: [586, 120]},
@@ -25,6 +46,35 @@ const SET = {
   oberschenkel: {url: oberschenkelUrl, box: [316, 366, 429, 632], a: [372, 418], b: [372, 588]},
   unterschenkel: {url: unterschenkelUrl, box: [553, 455, 696, 730], a: [603, 502], b: [600, 690]},
 };
+// Köpfe je Ausdruck: Rahmen im Bogen, Halsansatz a und Scheitel b relativ zum Rahmen
+const head = (url, x, y, w, h, ax, ay) => ({url, box: [x, y, x + w, y + h], a: [x + ax, y + ay], b: [x + ax, y + 4]});
+const MB = [[195, 44], [552, 44], [909, 44], [195, 394], [551, 394], [909, 394]];
+const MK = [mKopf1, mKopf2, mKopf3, mKopf4, mKopf5, mKopf6].map((u, i) => head(u, MB[i][0], MB[i][1], 241, 324, 120, 286));
+const FB = [[337, 38], [737, 38], [337, 395], [737, 395]];
+const FK = [fKopf1, fKopf2, fKopf3, fKopf4].map((u, i) => head(u, FB[i][0], FB[i][1], 270, 336, 143, 312));
+const SETS = {
+  mann: {
+    ...SET, k: 1, headS: 0.37, handS: 0.28,
+    heads: {effort: MK[0], set: MK[1], eager: MK[5], joy: MK[2], shock: MK[3], awe: MK[3], tired: MK[4], wonder: MK[5], happy: MK[5], kind: MK[5]},
+    hands: {
+      open: {url: mHand1, box: [64, 140, 366, 280], a: [80, 205], b: [345, 212]},
+      grip: {url: mHand2, box: [399, 134, 668, 300], a: [412, 183], b: [640, 225]},
+      fist: {url: mHand3, box: [712, 133, 939, 284], a: [726, 218], b: [925, 205]},
+      reach: {url: mHand4, box: [978, 102, 1280, 302], a: [1003, 258], b: [1250, 150]},
+    },
+    shoe: {url: mSchuh, box: [322, 500, 645, 682], a: [400, 540], b: [628, 648], s: 0.34},
+  },
+  frau: {
+    k: 0.7, headS: 0.37, handS: 0.85, footA: 0.35,
+    rumpf: {url: fRumpf, box: [340, 126, 537, 641], a: [432, 560], b: [440, 170], sh: [412, 262]},
+    oberarm: {url: fOberarm, box: [588, 178, 687, 422], a: [638, 218], b: [634, 385]},
+    unterarm: {url: fUnterarm, box: [739, 178, 867, 644], a: [795, 220], b: [814, 528]},
+    oberschenkel: {url: fOberschenkel, box: [903, 178, 1038, 497], a: [972, 228], b: [972, 455]},
+    unterschenkel: {url: fUnterschenkel, box: [1094, 178, 1259, 681], a: [1152, 228], b: [1150, 622]},
+    heads: {kind: FK[0], happy: FK[1], joy: FK[2], set: FK[3]},
+  },
+};
+const allParts = (o, out = []) => { for (const v of Object.values(o)) if (v && typeof v === 'object' && !Array.isArray(v)) { if (v.url) out.push(v); else allParts(v, out); } return out; };
 const USE_SET = new URLSearchParams(location.search).get('set') !== '0';
 import MC from '../trailer-kit/mocap.json';
 
@@ -131,7 +181,7 @@ const makeActor = ({x0, t0 = 0, dir0 = 1, flips = []}) => {
 };
 
 const setup = async () => {
-  await Promise.all(Object.values(SET).map((p) => new Promise((res, rej) => { p.img = new Image(); p.img.onload = res; p.img.onerror = rej; p.img.src = p.url; })));
+  await Promise.all([...new Set(allParts(SETS))].map((p) => new Promise((res, rej) => { p.img = new Image(); p.img.onload = res; p.img.onerror = rej; p.img.src = p.url; })));
   await Promise.all([loadFont('IBM Plex Serif', serifUrl, {weight: '500'}), loadFont('IBM Plex Serif', serifBoldUrl, {weight: '600'}), loadFont('IBM Plex Mono', monoUrl, {weight: '500'})]);
   const app = document.getElementById('app');
   app.style.cssText = 'position:fixed;inset:0;background:#021a17;';
@@ -221,8 +271,9 @@ const setup = async () => {
     const F = {...FACE[seq[0][0]]};
     for (let i = 1; i < seq.length; i++) {
       const k = sm((t - seq[i][1]) / 0.2), B = FACE[seq[i][0]];
-      if (k > 0) for (const key in F) F[key] = lerp(F[key], B[key], k);
+      if (k > 0) { for (const key in F) F[key] = lerp(F[key], B[key], k); F.prev = seq[i - 1][0]; F.name = seq[i][0]; F.k = k; }
     }
+    F.name ??= seq[0][0];
     const bl = (t + seed) % 2.3;
     if (bl < 0.1 && F.happy < 0.5 && F.eye < 1.3) F.eye *= 0.12;
     return F;
@@ -404,15 +455,16 @@ const setup = async () => {
     };
     if (o.img && USE_SET) {
       // Originalteil so legen, dass Gelenk a auf A und Gelenk b auf B liegt; quer mit eigenem Maßstab
-      const part = (name, A, B, across, dark, cut) => {
-        const P0 = SET[name], ax = P0.b[0] - P0.a[0], ay = P0.b[1] - P0.a[1], pl = Math.hypot(ax, ay);
+      const K = SETS[o.img === 1 ? 'mann' : o.img];
+      const part = (name, A, B, across, dark, cut, tipS = 0.7, tipR = 0) => {
+        const P0 = typeof name === 'string' ? K[name] : name, ax = P0.b[0] - P0.a[0], ay = P0.b[1] - P0.a[1], pl = Math.hypot(ax, ay);
         const bl = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1;
         g.save();
         g.translate(A[0], A[1]);
         g.rotate(Math.atan2(B[1] - A[1], B[0] - A[0]));
         g.scale(bl / pl, across);
-        if (cut === 'arm') { g.beginPath(); g.rect(-500, -500, 500 + pl + 1, 1000); g.clip(); }
-        if (cut === 'hand') { g.translate(pl, 0); g.scale((0.7 * across) / (bl / pl), 0.7); g.translate(-pl, 0); g.beginPath(); g.rect(pl - 1, -500, 500, 1000); g.clip(); }
+        if (cut === 'arm') { g.beginPath(); g.rect(-900, -900, 900 + pl + 1, 1800); g.clip(); }
+        if (cut === 'hand') { g.translate(pl, 0); g.scale(1 / (bl / pl), 1 / across); g.rotate(tipR); g.scale(tipS * across, tipS * across); g.translate(-pl, 0); g.beginPath(); g.rect(pl - 1, -900, 900, 1800); g.clip(); }
         g.rotate(-Math.atan2(ay, ax));
         if (dark) g.filter = 'brightness(0.74)';
         g.drawImage(P0.img, P0.box[0] - P0.a[0], P0.box[1] - P0.a[1], P0.box[2] - P0.box[0], P0.box[3] - P0.box[1]);
@@ -424,12 +476,14 @@ const setup = async () => {
           return [A[0] + u * Math.cos(ca) - v * Math.sin(ca), A[1] + u * Math.sin(ca) + v * Math.cos(ca)];
         };
       };
-      const S = 0.9;
+      const S = 0.9 * K.k;
+      const spd = Math.abs(A.x(t + 0.04) - A.x(t - 0.04)) / 0.08;
+      const stamp = (P0, A0, ang, sc2, flip, dark) => { const pl = Math.hypot(P0.b[0] - P0.a[0], P0.b[1] - P0.a[1]) * sc2; part(P0, A0, [A0[0] + Math.cos(ang) * pl, A0[1] + Math.sin(ang) * pl], flip ? -sc2 : sc2, dark); };
       const pel = lerp2(pt('hjL'), pt('hjR'), 0.5);
       const sdir = [nk[0] - hip[0], nk[1] - hip[1]], sl = Math.hypot(sdir[0], sdir[1]) || 1;
       const TOR = 0.36 * HP, nk2 = [pel[0] + (sdir[0] / sl) * TOR, pel[1] + (sdir[1] / sl) * TOR];
       // Schulter aus dem Rumpfteil
-      const tca = Math.atan2(nk2[1] - pel[1], nk2[0] - pel[0]), R = SET.rumpf, rcp = Math.atan2(R.b[1] - R.a[1], R.b[0] - R.a[0]), rl = Math.hypot(R.b[0] - R.a[0], R.b[1] - R.a[1]);
+      const tca = Math.atan2(nk2[1] - pel[1], nk2[0] - pel[0]), R = K.rumpf, rcp = Math.atan2(R.b[1] - R.a[1], R.b[0] - R.a[0]), rl = Math.hypot(R.b[0] - R.a[0], R.b[1] - R.a[1]);
       const tmap = (q) => { const dx = q[0] - R.a[0], dy = q[1] - R.a[1]; const u = (dx * Math.cos(rcp) + dy * Math.sin(rcp)) * (TOR / rl), v = (-dx * Math.sin(rcp) + dy * Math.cos(rcp)) * S; return [pel[0] + u * Math.cos(tca) - v * Math.sin(tca), pel[1] + u * Math.sin(tca) + v * Math.cos(tca)]; };
       const sh2 = tmap(R.sh);
       const armI = (s, dark, tg, w) => {
@@ -441,14 +495,24 @@ const setup = async () => {
           el = [lerp(el[0], r.el[0], w), lerp(el[1], r.el[1], w)]; wr = r.wr;
         }
         part('oberarm', sh2, el, S, dark);
-        part('unterarm', el, wr, S, dark, 'hand');
+        if (K.hands) {
+          const hn = w > 0.5 ? 'grip' : w > 0.05 ? 'reach' : spd > 260 ? 'fist' : 'open';
+          const e = Math.hypot(wr[0] - el[0], wr[1] - el[1]) || 1, w2 = [wr[0] - ((wr[0] - el[0]) / e) * 5, wr[1] - ((wr[1] - el[1]) / e) * 5];
+          stamp(K.hands[hn], w2, Math.atan2(wr[1] - el[1], wr[0] - el[0]) + (hn === 'reach' ? 0.4 : 0), K.handS, true, dark);
+        } else part('unterarm', el, wr, S, dark, 'hand', K.handS);
         part('unterarm', el, wr, S, dark, 'arm');
         const d = Math.hypot(wr[0] - el[0], wr[1] - el[1]) || 1;
         return toW([wr[0] + ((wr[0] - el[0]) / d) * 20, wr[1] + ((wr[1] - el[1]) / d) * 20]);
       };
       const legI = (s, dark) => {
         const hj = pt('hj' + s), kn = pt('kn' + s), an = pt('an' + s);
-        part('unterschenkel', kn, an, S, dark);
+        const te = pt('te' + s), fa = Math.atan2(te[1] - an[1], te[0] - an[0]);
+        if (K.shoe) { stamp(K.shoe, an, fa, K.shoe.s, false, dark); part('unterschenkel', kn, an, S, dark, 'arm'); }
+        else {
+          const rel = fa - Math.atan2(an[1] - kn[1], an[0] - kn[0]) + Math.PI / 2 - K.footA;
+          part('unterschenkel', kn, an, S, dark, 'hand', 1, Math.max(-0.7, Math.min(0.7, rel)));
+          part('unterschenkel', kn, an, S, dark, 'arm');
+        }
         part('oberschenkel', [lerp(pel[0], hj[0], 0.5), hj[1]], kn, S, dark);
       };
       const handF = armI('L', true, hold.far, hold.wF);
@@ -462,8 +526,10 @@ const setup = async () => {
       const LL = toL(look);
       const pitch = Math.atan2(LL[1] - hc[1], Math.max(40, LL[0] - hc[0]));
       const ang = tilt * 0.45 + Math.max(-0.5, Math.min(0.5, pitch)) * 0.34 * (look[2] ?? 1);
-      const HS = 0.62 * 184, nb = [nk2[0] + 3 + (sdir[0] / sl) * 12, nk2[1] + (sdir[1] / sl) * 12];
-      part('kopf', nb, [nb[0] + Math.sin(ang) * HS, nb[1] - Math.cos(ang) * HS], 0.62, false);
+      const nb = [nk2[0] + 3 + (sdir[0] / sl) * 4, nk2[1] + (sdir[1] / sl) * 4];
+      const hd1 = (nm, al) => { const H = K.heads[nm] ?? K.heads.set, HS = K.headS * (H.a[1] - H.b[1]); g.save(); g.globalAlpha *= al; part(H, nb, [nb[0] + Math.sin(ang) * HS, nb[1] - Math.cos(ang) * HS], K.headS, false); g.restore(); };
+      const fc = o.face ?? {name: 'set'};
+      if (fc.prev && fc.k < 1 && K.heads[fc.prev] !== K.heads[fc.name]) { hd1(fc.prev, 1); hd1(fc.name, fc.k); } else hd1(fc.name, 1);
       part('rumpf', pel, nk2, S, false);
       const handN = armI('R', false, hold.near, hold.wN);
       g.restore();
@@ -901,9 +967,11 @@ const setup = async () => {
       g.beginPath(); g.roundRect(HX + 80, GROUND + 22, Math.max(0, ux - HX - 80), 16, 8); g.fill();
     }
     // Wochentage, die schon liegen oder noch schweben (hinter den Figuren)
+    // front: false = liegt oder schwebt, 'hero'/'gold' = fest in der Hand dieser Figur (zwischen ihren Armen), true = im Flug
     const drawWeek = (front) => WS && WS.forEach((s, k) => {
-      const inHand = s.hands.length > 0;
-      if (front !== inHand) return;
+      const top = s.hands.reduce((b, h) => (!b || h.w > b.w ? h : b), null);
+      const st = !top ? false : top.w > 0.3 ? top.who : true;
+      if (front !== st) return;
       const sc = 1 + s.pulse;
       block(WEEK[k], s.p[0], s.p[1] + (BH / 2) * (1 - 0.2 * s.sq) + 0, s.a, sc * (1 + 0.16 * s.sq), sc * (1 - 0.2 * s.sq), wavePos(WK[k], t).k > 0.001 ? 1 : 0, s.gk);
       sparkle(s.p[0], s.p[1], (t - ([E.mon, E.tueTouch - 0.85, E.wedPluck, E.thu2, E.fri2][k] + 0.85)) / 0.6);
@@ -932,11 +1000,11 @@ const setup = async () => {
       let gHold = {wN: 0, wF: 0};
       if (gh && gh.w > 0.001) gHold = gh.one ? {near: [gh.p[0] + 20, gh.p[1] + 50], far: [0, 0], wN: gh.w, wF: 0} : {near: [gh.p[0] + 60, gh.p[1] + 40], far: [gh.p[0] - 36, gh.p[1] + 48], wN: gh.w, wF: gh.w};
       const gl = gh && gh.w > 0.3 ? [gh.p[0], gh.p[1], 1] : t > E.done && t < E.cheer + 1.6 ? [HX + 700, GROUND - 120, 0.8] : [hx, GROUND - 520, 0.8];
-      figure(gold, t, {pal: PAL.gold, face: goldFace(t), hold: gHold, look: gl, crouch: antic('gold'), sc: Math.max(0.05, back(formK) * (1 - unform)), alpha: Math.min(1, formK * 2.5) * (1 - unform), long: 1, L});
+      figure(gold, t, {img: 'frau', mid: () => drawWeek('gold'), pal: PAL.gold, face: goldFace(t), hold: gHold, look: gl, crouch: antic('gold'), sc: Math.max(0.05, back(formK) * (1 - unform)), alpha: Math.min(1, formK * 2.5) * (1 - unform), long: 1, L});
       sparkle(GX0, GROUND - 330, (t - E.land) / 0.7, 12, 240);
     }
     const pant = t > BRAKE2 + 0.6 ? 1 - 0.75 * sm((t - E.rumble) / 2) : 0;
-    const fig = figure(hero, t, {img: 1, mid: mode === 'held' ? () => block('TUE', boxC[0], boxC[1] + BH / 2, boxA) : null, pal: PAL.hero, face: heroFace(t), hold, look, crouch: antic('hero'), pant, L});
+    const fig = figure(hero, t, {img: 'mann', mid: () => { if (mode === 'held') block('TUE', boxC[0], boxC[1] + BH / 2, boxA); drawWeek('hero'); }, pal: PAL.hero, face: heroFace(t), hold, look, crouch: antic('hero'), pant, L});
     if (mode === 'fly') block('TUE', boxC[0], boxC[1] + BH / 2, boxA);
     if (mode === 'run') hopper('TUE', boxC[0], t, 0.36, 120, -(E.escape + 0.5));
     drawWeek(true);
