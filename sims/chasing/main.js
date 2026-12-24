@@ -10,12 +10,12 @@ import {CLAIM, MARK_ARC, MARK_ARC_LOWER, MARK_SWOOSH, WORDMARK_GOLD, WORDMARK_IN
 import {globusPfad, RUHE_LAENGE, UMLAUF_SEKUNDEN} from '../../src/brand/globe-spin.ts';
 import {C, clamp01, easeInOut, easeOut, prog, loadFont, boot} from '../trailer-kit/kit.js';
 import TL from './timeline.json';
-import kopfUrl from '../trailer-kit/art/rig/mann/kopf.png';
-import rumpfUrl from '../trailer-kit/art/rig/mann/rumpf.png';
-import oberarmUrl from '../trailer-kit/art/rig/mann/oberarm.png';
-import unterarmUrl from '../trailer-kit/art/rig/mann/unterarm.png';
-import oberschenkelUrl from '../trailer-kit/art/rig/mann/oberschenkel.png';
-import unterschenkelUrl from '../trailer-kit/art/rig/mann/unterschenkel.png';
+import kopfUrl from '../trailer-kit/art/rig/mann-clean/kopf.png';
+import rumpfUrl from '../trailer-kit/art/rig/mann-clean/rumpf.png';
+import oberarmUrl from '../trailer-kit/art/rig/mann-clean/oberarm.png';
+import unterarmUrl from '../trailer-kit/art/rig/mann-clean/unterarm.png';
+import oberschenkelUrl from '../trailer-kit/art/rig/mann-clean/oberschenkel.png';
+import unterschenkelUrl from '../trailer-kit/art/rig/mann-clean/unterschenkel.png';
 // Originalteile aus dem Figuren-Set: Rahmen im Teile-Bogen, Anfangs- und Endgelenk (Bogen-Pixel)
 const SET = {
   kopf: {url: kopfUrl, box: [298, 38, 460, 253], a: [372, 222], b: [372, 40]},
@@ -402,13 +402,15 @@ const setup = async () => {
     };
     if (o.img && USE_SET) {
       // Originalteil so legen, dass Gelenk a auf A und Gelenk b auf B liegt; quer mit eigenem Maßstab
-      const part = (name, A, B, across, dark) => {
+      const part = (name, A, B, across, dark, cut) => {
         const P0 = SET[name], ax = P0.b[0] - P0.a[0], ay = P0.b[1] - P0.a[1], pl = Math.hypot(ax, ay);
         const bl = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1;
         g.save();
         g.translate(A[0], A[1]);
         g.rotate(Math.atan2(B[1] - A[1], B[0] - A[0]));
         g.scale(bl / pl, across);
+        if (cut === 'arm') { g.beginPath(); g.rect(-500, -500, 500 + pl + 1, 1000); g.clip(); }
+        if (cut === 'hand') { g.translate(pl, 0); g.scale((0.7 * across) / (bl / pl), 0.7); g.translate(-pl, 0); g.beginPath(); g.rect(pl - 1, -500, 500, 1000); g.clip(); }
         g.rotate(-Math.atan2(ay, ax));
         if (dark) g.filter = 'brightness(0.74)';
         g.drawImage(P0.img, P0.box[0] - P0.a[0], P0.box[1] - P0.a[1], P0.box[2] - P0.box[0], P0.box[3] - P0.box[1]);
@@ -437,9 +439,10 @@ const setup = async () => {
           el = [lerp(el[0], r.el[0], w), lerp(el[1], r.el[1], w)]; wr = r.wr;
         }
         part('oberarm', sh2, el, S, dark);
-        part('unterarm', el, wr, S, dark);
+        part('unterarm', el, wr, S, dark, 'hand');
+        part('unterarm', el, wr, S, dark, 'arm');
         const d = Math.hypot(wr[0] - el[0], wr[1] - el[1]) || 1;
-        return toW([wr[0] + ((wr[0] - el[0]) / d) * 26, wr[1] + ((wr[1] - el[1]) / d) * 26]);
+        return toW([wr[0] + ((wr[0] - el[0]) / d) * 20, wr[1] + ((wr[1] - el[1]) / d) * 20]);
       };
       const legI = (s, dark) => {
         const hj = pt('hj' + s), kn = pt('kn' + s), an = pt('an' + s);
@@ -456,8 +459,8 @@ const setup = async () => {
       const LL = toL(look);
       const pitch = Math.atan2(LL[1] - hc[1], Math.max(40, LL[0] - hc[0]));
       const ang = tilt * 0.45 + Math.max(-0.5, Math.min(0.5, pitch)) * 0.34 * (look[2] ?? 1);
-      const HS = 0.6 * 184, nb = [nk2[0] + 2, nk2[1] + 12];
-      part('kopf', nb, [nb[0] + Math.sin(ang) * HS, nb[1] - Math.cos(ang) * HS], 0.6, false);
+      const HS = 0.62 * 184, nb = [nk2[0] + 3 + (sdir[0] / sl) * 12, nk2[1] + (sdir[1] / sl) * 12];
+      part('kopf', nb, [nb[0] + Math.sin(ang) * HS, nb[1] - Math.cos(ang) * HS], 0.62, false);
       part('rumpf', pel, nk2, S, false);
       const handN = armI('R', false, hold.near, hold.wN);
       g.restore();
