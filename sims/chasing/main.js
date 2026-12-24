@@ -363,6 +363,8 @@ const setup = async () => {
     const toW = (p) => [X + p[0] * dv * sc, GROUND + (p[1] - GROUND) * sc];
     const hip = pt('hip'), ch = pt('sp3'), nk = pt('neck'), hd = pt('head'), top = pt('top');
     const air = Math.min(P.y[JI.teR], P.y[JI.teL], P.y[JI.anR], P.y[JI.anL]);
+    const M0 = g.getTransform();
+    const mid = () => { if (!o.mid) return; g.save(); g.setTransform(M0); g.globalAlpha = 1; o.mid(); g.restore(); };
     g.save();
     g.globalAlpha = o.alpha ?? 1;
     g.translate(X, GROUND);
@@ -450,6 +452,7 @@ const setup = async () => {
         part('oberschenkel', [lerp(pel[0], hj[0], 0.5), hj[1]], kn, S, dark);
       };
       const handF = armI('L', true, hold.far, hold.wF);
+      mid();
       legI('L', true);
       legI('R', false);
       const hu = [top[0] - hd[0], top[1] - hd[1]], hl = Math.hypot(hu[0], hu[1]) || 1;
@@ -467,6 +470,7 @@ const setup = async () => {
       return {X, ch: toW(lerp2(pel, nk2, 0.6)), top: toW([hc[0], hc[1] - 70]), hc: toW(hc), handN, handF, P};
     }
     const handF = arm('L', pal.dark, hold.far, hold.wF);
+    mid();
     leg('L', pal.trouD, pal.shoeD);
     leg('R', pal.trou, pal.shoe);
     // Hüfte in Hosenfarbe, darüber der Pullover als eine Form mit Bund
@@ -911,7 +915,6 @@ const setup = async () => {
     if (thu.on && t < E.wave) hopper('THU', thu.x, t, 0.34, 120, 0.2);
     if (fri.on && t < E.wave) hopper('FRI', fri.x, t, 0.38, 105, 0.05);
     if (mode === 'hop') hopper('TUE', hopC[0], t, 0.4, 130);
-    if (mode === 'held') block('TUE', boxC[0], boxC[1] + BH / 2, boxA);
     // Post fliegt im zweiten Lauf über ihn hinweg
     for (let i = 0; i < 7; i++) {
       const t0 = E.run2 + 0.6 + i * 0.75, uu = t - t0;
@@ -933,7 +936,7 @@ const setup = async () => {
       sparkle(GX0, GROUND - 330, (t - E.land) / 0.7, 12, 240);
     }
     const pant = t > BRAKE2 + 0.6 ? 1 - 0.75 * sm((t - E.rumble) / 2) : 0;
-    const fig = figure(hero, t, {img: 1, pal: PAL.hero, face: heroFace(t), hold, look, crouch: antic('hero'), pant, L});
+    const fig = figure(hero, t, {img: 1, mid: mode === 'held' ? () => block('TUE', boxC[0], boxC[1] + BH / 2, boxA) : null, pal: PAL.hero, face: heroFace(t), hold, look, crouch: antic('hero'), pant, L});
     if (mode === 'fly') block('TUE', boxC[0], boxC[1] + BH / 2, boxA);
     if (mode === 'run') hopper('TUE', boxC[0], t, 0.36, 120, -(E.escape + 0.5));
     drawWeek(true);
