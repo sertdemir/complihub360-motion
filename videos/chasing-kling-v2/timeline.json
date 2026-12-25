@@ -1,0 +1,463 @@
+{
+  "id": "chasing-kling-v2",
+  "title": "Chasing Tuesday (Kling), Fassung 2, Provider",
+  "fps": 24,
+  "format": "16:9",
+  "voice": "public/vo/chasing-kling-v2-provider.mp3",
+  "bed": "public/chasing-kling-v2-bed.wav",
+  "bedGain": 0.55,
+  "label": {
+    "text": "AI-generated animation and voices",
+    "from": 9.6,
+    "to": 73.2
+  },
+  "ev": {
+    "logo": 1.25,
+    "presents": 2.7,
+    "black": 5.4,
+    "desk": 9.6,
+    "tueFall": 15.55,
+    "startle": 16.6,
+    "hop": 20.2,
+    "split": 23.4,
+    "calendar": 26.2,
+    "wed": 28.3,
+    "thu": 30.2,
+    "spent": 31.0,
+    "dots": 35.4,
+    "wave": 39.4,
+    "schweif": 46.6,
+    "part": 47.3,
+    "white": 48.7,
+    "day": 49.4,
+    "give": 53.6,
+    "table": 58.4,
+    "faces": 64.0,
+    "last": 66.6,
+    "gold": 69.3,
+    "week": 70.4,
+    "outro": 73.2,
+    "wrap": 73.9,
+    "iris": 75.4,
+    "line1": 77.4,
+    "line2": 78.8
+  },
+  "duration": 82.2,
+  "shots": [
+    {
+      "id": "01-vorspann",
+      "file": "out/kling2/c01.mp4",
+      "in": 0,
+      "out": 9.6
+    },
+    {
+      "id": "02-bildschirm",
+      "file": "out/kling2/clips/c02.mp4",
+      "in": 0,
+      "out": 5.0
+    },
+    {
+      "id": "03-dienstag-faellt",
+      "file": "out/kling2/c03.mp4",
+      "in": 0,
+      "out": 2.0
+    },
+    {
+      "id": "04-aufgeschreckt",
+      "file": "out/kling2/clips/c04.mp4",
+      "in": 0,
+      "out": 3.6
+    },
+    {
+      "id": "05-dienstag-huepft-weg",
+      "file": "out/kling2/clips/c05.mp4",
+      "in": 0,
+      "out": 3.2
+    },
+    {
+      "id": "06-geteiltes-bild",
+      "file": "out/kling2/c06.mp4",
+      "in": 0,
+      "out": 2.8
+    },
+    {
+      "id": "07-kalender",
+      "file": "out/kling2/clips/c07.mp4",
+      "in": 0.2,
+      "out": 5.0
+    },
+    {
+      "id": "08-erschoepft",
+      "file": "out/kling2/clips/c08.mp4",
+      "in": 0.3,
+      "out": 4.7,
+      "audio": true,
+      "gain": 1.0
+    },
+    {
+      "id": "09-punkte",
+      "file": "out/kling2/clips/c09.mp4",
+      "in": 1.0,
+      "out": 5.0
+    },
+    {
+      "id": "10-welle",
+      "file": "out/kling2/clips/c10b.mp4",
+      "in": 0.6,
+      "out": 7.8
+    },
+    {
+      "id": "11-schweif-teilt",
+      "file": "out/kling2/c11.mp4",
+      "in": 0,
+      "out": 2.8
+    },
+    {
+      "id": "12-heller-raum",
+      "file": "out/kling2/c12.mp4",
+      "in": 0,
+      "out": 4.2
+    },
+    {
+      "id": "13-baustein",
+      "file": "out/kling2/clips/c13.mp4",
+      "in": 0.2,
+      "out": 5.0,
+      "audio": true,
+      "gain": 1.0
+    },
+    {
+      "id": "14-tisch",
+      "file": "out/kling2/clips/c14.mp4",
+      "in": 0.4,
+      "out": 6.0
+    },
+    {
+      "id": "15-gesichter",
+      "file": "out/kling2/clips/c15.mp4",
+      "in": 1.0,
+      "out": 3.6
+    },
+    {
+      "id": "16-letztes-teil",
+      "file": "out/kling2/c16.mp4",
+      "in": 0,
+      "out": 3.8
+    },
+    {
+      "id": "17-woche",
+      "file": "out/kling2/clips/c17.mp4",
+      "in": 2.2,
+      "out": 5.0
+    },
+    {
+      "id": "18-schluss",
+      "file": "out/kling2/c18.mp4",
+      "in": 0,
+      "out": 9.0
+    }
+  ],
+  "vo": [
+    {
+      "in": 0.2,
+      "out": 3.78,
+      "at": 4.9
+    },
+    {
+      "in": 4.44,
+      "out": 12.1,
+      "at": 8.7
+    },
+    {
+      "in": 13.0,
+      "out": 18.05,
+      "at": 16.9
+    },
+    {
+      "in": 19.0,
+      "out": 21.58,
+      "at": 27.5
+    },
+    {
+      "in": 22.9,
+      "out": 29.18,
+      "at": 38.2
+    },
+    {
+      "in": 30.2,
+      "out": 37.58,
+      "at": 58.7
+    },
+    {
+      "in": 38.6,
+      "out": 43.68,
+      "at": 75.8
+    }
+  ],
+  "captions": [
+    {
+      "text": "This is Daniel.",
+      "from": 4.9,
+      "to": 5.9
+    },
+    {
+      "text": "He helps companies with their compliance questions.",
+      "from": 5.95,
+      "to": 8.45
+    },
+    {
+      "text": "This was meant to be a good week.",
+      "from": 8.7,
+      "to": 10.95
+    },
+    {
+      "text": "Monday went into finding out what the client actually needs.",
+      "from": 11.0,
+      "to": 14.15
+    },
+    {
+      "text": "Tuesday was for the answer.",
+      "from": 14.2,
+      "to": 16.3
+    },
+    {
+      "text": "Then the question changed.",
+      "from": 16.9,
+      "to": 18.75
+    },
+    {
+      "text": "So did the documents.",
+      "from": 18.8,
+      "to": 20.2
+    },
+    {
+      "text": "And Tuesday… was gone.",
+      "from": 20.25,
+      "to": 21.95
+    },
+    {
+      "text": "Wednesday went the same way.",
+      "from": 27.5,
+      "to": 29.05
+    },
+    {
+      "text": "Then Thursday.",
+      "from": 29.2,
+      "to": 30.1
+    },
+    {
+      "text": "“I just need… one… week.”",
+      "from": 31.0,
+      "to": 35.2
+    },
+    {
+      "text": "Every open question.",
+      "from": 38.2,
+      "to": 39.85
+    },
+    {
+      "text": "Every missing document.",
+      "from": 39.9,
+      "to": 41.55
+    },
+    {
+      "text": "Every call to prepare.",
+      "from": 41.6,
+      "to": 43.55
+    },
+    {
+      "text": "All at once.",
+      "from": 43.6,
+      "to": 44.5
+    },
+    {
+      "text": "“You don't have to chase it alone.”",
+      "from": 54.5,
+      "to": 56.4
+    },
+    {
+      "text": "CompliHub360 brings you the client's need already structured:",
+      "from": 58.7,
+      "to": 62.8
+    },
+    {
+      "text": "what they ask, what it is based on,",
+      "from": 62.85,
+      "to": 64.95
+    },
+    {
+      "text": "and what is still open.",
+      "from": 65.0,
+      "to": 66.1
+    }
+  ],
+  "own": {
+    "tue-fall": {
+      "out": "out/kling2/c03.mp4",
+      "src": "out/kling2/clips/c07.mp4",
+      "srcAt": 0,
+      "duration": 2.0,
+      "tile": [
+        296,
+        470,
+        540,
+        710
+      ],
+      "label": [
+        322,
+        548,
+        516,
+        632
+      ],
+      "dx": 271,
+      "fontSize": 76,
+      "ink": [
+        22,
+        38,
+        58
+      ],
+      "gravity": 5200,
+      "t": {
+        "wiggle": 0.3,
+        "pop": 0.85,
+        "fall": 0.98
+      }
+    },
+    "split": {
+      "out": "out/kling2/c06.mp4",
+      "duration": 2.8,
+      "open": 2.3,
+      "left": "out/kling2/clips/c07.mp4",
+      "leftAt": 0,
+      "leftX": 210,
+      "right": "out/kling/clips/k2.mp4",
+      "rightAt": 0.6,
+      "rightX": 480
+    },
+    "wave-split": {
+      "out": "out/kling2/c11.mp4",
+      "src": "out/kling2/clips/c10b.mp4",
+      "srcAt": 7.8,
+      "hold": 0.2,
+      "duration": 2.8,
+      "path": [
+        [
+          1240,
+          1240
+        ],
+        [
+          1320,
+          900
+        ],
+        [
+          1270,
+          560
+        ],
+        [
+          1340,
+          240
+        ],
+        [
+          1300,
+          -160
+        ]
+      ],
+      "gap": 760,
+      "white": [
+        255,
+        250,
+        236
+      ],
+      "t": {
+        "fly": [
+          0.1,
+          0.8
+        ],
+        "part": [
+          0.55,
+          2.0
+        ],
+        "bloom": [
+          1.2,
+          2.2
+        ]
+      }
+    },
+    "fade-in": {
+      "out": "out/kling2/c12.mp4",
+      "src": "out/kling2/clips/c12.mp4",
+      "srcAt": 0.4,
+      "duration": 4.2,
+      "fade": 1.8,
+      "schweif": 2.0,
+      "u": [
+        0.3,
+        1.0
+      ],
+      "white": [
+        255,
+        250,
+        236
+      ],
+      "path": [
+        [
+          1180,
+          940
+        ],
+        [
+          1500,
+          860
+        ],
+        [
+          1570,
+          560
+        ],
+        [
+          1400,
+          300
+        ],
+        [
+          1500,
+          80
+        ],
+        [
+          1840,
+          -160
+        ]
+      ]
+    },
+    "gold-tint": {
+      "out": "out/kling2/c16.mp4",
+      "src": "out/kling2/clips/c16.mp4",
+      "srcAt": 0.3,
+      "duration": 3.8,
+      "poly": [
+        [
+          1372,
+          640
+        ],
+        [
+          1632,
+          694
+        ],
+        [
+          1584,
+          862
+        ],
+        [
+          1340,
+          800
+        ]
+      ],
+      "gold": [
+        255,
+        208,
+        108
+      ],
+      "t": [
+        2.3,
+        2.9
+      ]
+    }
+  }
+}

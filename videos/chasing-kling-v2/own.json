@@ -1,0 +1,50 @@
+{
+  "fps": 24,
+  "intro": {
+    "duration": 9.6,
+    "schweif": {
+      "from": 0.5,
+      "to": 1.9,
+      "out": [
+        1.9,
+        2.5
+      ]
+    },
+    "logo": 1.25,
+    "presents": 2.7,
+    "fade": [
+      4.7,
+      5.4
+    ]
+  },
+  "outro": {
+    "duration": 9.0,
+    "bg": "chasing-v2/outro-bg.png",
+    "woman": {
+      "x": 1372,
+      "y": 560
+    },
+    "cubes": {
+      "x": 962,
+      "y": 612,
+      "rx": 330,
+      "ry": 110
+    },
+    "bloom": [
+      0.1,
+      0.9
+    ],
+    "schweif": {
+      "from": 0.7,
+      "to": 2.3,
+      "out": [
+        2.3,
+        2.8
+      ]
+    },
+    "iris": 2.2,
+    "label": 6.4,
+    "line1": 4.2,
+    "line2": 5.6
+  }
+}
