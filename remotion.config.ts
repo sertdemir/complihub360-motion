@@ -21,7 +21,9 @@ const pwChrome = () => {
   const base = process.env.PLAYWRIGHT_BROWSERS_PATH;
   if (!base || !fs.existsSync(base)) return null;
   const dir = fs.readdirSync(base).find((d) => /^chromium-\d+$/.test(d));
-  return dir ? `${base}/${dir}/chrome-linux/chrome` : null;
+  if (!dir) return null;
+  // Neuere Playwright-Stände legen den Browser unter chrome-linux64 ab.
+  return [`${base}/${dir}/chrome-linux64/chrome`, `${base}/${dir}/chrome-linux/chrome`].find((p) => fs.existsSync(p)) ?? null;
 };
 const browser = [process.env.REMOTION_BROWSER, '/usr/bin/chromium', pwChrome()].find(
   (b): b is string => !!b && fs.existsSync(b),

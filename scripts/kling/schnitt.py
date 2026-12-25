@@ -5,8 +5,10 @@ Aufruf: schnitt.py plan.json out.mp4
 
 Der Plan nennt je Einstellung Datei, Ausschnitt (in/out in Sekunden), ob der
 eigene Ton des Clips bleibt, und Untertitel mit Zeiten relativ zur Einstellung.
-Dazu die Erzählerstimme mit Ausschnitten und ein Klangbett. Alle Zeiten stehen
-im Plan, nichts im Skript.
+Dazu die Erzählerstimme mit Ausschnitten und ein Klangbett. Erzähler ("vo"),
+Untertitel ("captions") und Kennzeichnung ("label") können auch oben im Plan
+stehen, dann mit Zeiten auf der Filmachse: so läuft ein Satz über Schnitte
+hinweg. Alle Zeiten stehen im Plan, nichts im Skript.
 """
 import json
 import subprocess
@@ -74,6 +76,20 @@ def main():
     lst.write_text(''.join(f"file '{p}'\n" for p in parts))
     silent = tmp / 'silent.mp4'
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c', 'copy', str(silent)])
+    for v in plan.get('vo', []):
+        voice.append((v['in'], v['out'], v['at']))
+    glob = plan.get('captions', []) + ([dict(plan['label'], label=plan['label']['text'], text=None)] if plan.get('label') else [])
+    if glob:
+        ins, chain, last = ['-i', str(silent)], [], '0:v'
+        for n, c in enumerate(glob, 1):
+            p = tmp / f'g{n}.png'
+            caption(c.get('text'), p, c.get('label'))
+            ins += ['-i', str(p)]
+            chain.append(f"[{last}][{n}:v]overlay=enable='between(t,{c['from']},{c['to']})'[g{n}]")
+            last = f'g{n}'
+        silent = tmp / 'silent2.mp4'
+        run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(chain), '-map', f'[{last}]',
+             '-an', '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', str(FPS), str(silent)])
 
     ins, fc, mix = ['-i', str(silent), '-i', plan['bed']], [], []
     fc.append(f"[1:a]atrim=0:{t0},afade=t=in:d=0.6,afade=t=out:st={t0 - 1.5}:d=1.5,volume={plan.get('bedGain', 0.5)}[bed]")
