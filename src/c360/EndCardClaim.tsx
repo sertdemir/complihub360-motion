@@ -49,7 +49,7 @@ export const EndCardClaim: React.FC<{
             inAt={start + 1.2}
             profile="calm"
             accent={C.goldOnPetrol}
-            style={{fontFamily: F.display, fontWeight: 500, fontSize: 112, lineHeight: 1.04, letterSpacing: '-0.02em', color: C.onPetrol}}
+            style={{fontFamily: F.display, fontWeight: 400, fontSize: 112, lineHeight: 1.04, letterSpacing: '-0.02em', color: C.onPetrol}}
           />
         </div>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26, opacity: ctaK, transform: `translateY(${(1 - ctaK) * 18}px)`}}>

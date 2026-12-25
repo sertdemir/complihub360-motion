@@ -41,7 +41,7 @@ Eine Komponente dafür gibt es in `src/c360/` noch nicht. Wer die erste Linie ba
 
 ## Schrift
 
-IBM Plex Serif (Display, 500), Inter (UI), IBM Plex Mono (Labels) — aus Compass. Stufen in `TYPE`: `hero` 124 px, `display` 96, `title` 56, `body` 40, `caption` 44, `label` 24 (bei 1080 px Breite). Handy-Test: Kernaussage muss auf einer 360 px breiten Kachel lesbar sein.
+Young Serif (Display, nur Regular 400), Inclusive Sans (Titel und Fließtext), Inter (UI, Captions, Zahlen), IBM Plex Mono (Labels) — aus Compass, Stand 29.11.2026. IBM Plex Serif ist nicht mehr Teil von Compass. Das Gold-Wort einer Zeile steht aufrecht, nur die Farbe wechselt: Young Serif hat keine Kursive. Stufen in `TYPE`: `hero` 124 px, `display` 96, `title` 56, `body` 40, `caption` 44, `label` 24 (bei 1080 px Breite). Handy-Test: Kernaussage muss auf einer 360 px breiten Kachel lesbar sein.
 
 ## Logo
 

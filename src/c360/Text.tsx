@@ -35,7 +35,7 @@ export const KineticLine: React.FC<{
         return (
           <React.Fragment key={i}>
             <Mask k={k} out={out} tilt={profile === 'lift' ? 4 : 2}>
-              <span style={isAccent ? {color: accent, fontStyle: 'italic'} : undefined}>{word}</span>
+              <span style={isAccent ? {color: accent} : undefined}>{word}</span>
               {tail}
             </Mask>
             {i < words.length - 1 ? ' ' : null}

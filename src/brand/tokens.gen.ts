@@ -1,7 +1,7 @@
 // GENERIERT von scripts/sync-tokens.mjs aus brand/compass-tokens.json. Nicht von Hand ändern.
 export const COMPASS = {
   "source": "Code: apps/vs1-demo/ui/src/index.css (ausgelieferte Werte) · Namensraum und Aufbau: Figma · C360 - Design System (a4BeKbsBGoHkcudhKXUJTl)",
-  "generated": "2026-09-27",
+  "generated": "2026-12-23",
   "primitives": {
     "primary": {
       "50": "#ebf1f0",
@@ -42,6 +42,7 @@ export const COMPASS = {
       "500": "#6b7280",
       "600": "#5f5b5b",
       "700": "#374151",
+      "750": "#2a3340",
       "800": "#1f2937",
       "900": "#0f172a",
       "950": "#030712"
@@ -99,6 +100,49 @@ export const COMPASS = {
       "800": "#074280",
       "900": "#042852",
       "950": "#021530"
+    },
+    "ink": {
+      "500": "#1b2a41",
+      "600": "#24364f",
+      "700": "#121d2e"
+    },
+    "parchment": {
+      "100": "#e9e4d3",
+      "200": "#ded7c1",
+      "300": "#d2c9ae"
+    },
+    "brass": {
+      "300": "#fff1c9",
+      "400": "#d9ae62",
+      "500": "#c5913b",
+      "700": "#8c672a"
+    },
+    "green": {
+      "200": "#bbf7d0",
+      "300": "#86efac",
+      "400": "#6ee7a5",
+      "700": "#15803d",
+      "900": "#14532d"
+    },
+    "yellow": {
+      "200": "#fef08a",
+      "300": "#fde68a",
+      "400": "#facc15",
+      "700": "#a16207",
+      "900": "#713f12"
+    },
+    "orange": {
+      "200": "#fed7aa",
+      "300": "#fdba74",
+      "400": "#fb923c",
+      "700": "#8f3110",
+      "900": "#7c2d12"
+    },
+    "red": {
+      "200": "#fecaca",
+      "300": "#fca5a5",
+      "400": "#f87171",
+      "900": "#7f1d1d"
     }
   },
   "light": {
@@ -106,6 +150,7 @@ export const COMPASS = {
       "primary": "#ffffff",
       "secondary": "#fafafa",
       "tertiary": "#f4f4f5",
+      "hover": "#fafafa",
       "inverse": "#000b09",
       "brand": "#004d40",
       "brand-light": "#ebf1f0",
@@ -130,20 +175,21 @@ export const COMPASS = {
       "disabled": "#f4f4f5",
       "brand-translucent": "rgba(0,77,64,0.10)",
       "accent-translucent": "rgba(212,175,55,0.10)",
-      "error-translucent": "rgba(158,36,36,0.10)",
-      "warning-translucent": "rgba(230,165,20,0.10)",
-      "success-translucent": "rgba(60,140,122,0.10)",
-      "info-translucent": "rgba(18,128,237,0.10)",
+      "error-translucent": "rgba(239,68,68,0.10)",
+      "warning-translucent": "rgba(245,158,11,0.10)",
+      "success-translucent": "rgba(16,185,129,0.10)",
+      "info-translucent": "rgba(19,127,236,0.10)",
       "card-translucent": "#ffffff",
       "card-tint-brand": "#ffffff",
       "announce": "#cfede6",
       "unit-rest": "#9cb8b2",
-      "unit-done": "#e3ebe9"
+      "unit-done": "#e3ebe9",
+      "glass": "rgba(255,255,255,0.50)"
     },
     "text": {
       "primary": "#0f172a",
       "secondary": "#5f5b5b",
-      "tertiary": "#6b7280",
+      "tertiary": "#666d7b",
       "disabled": "#9ca3af",
       "inverse": "#ffffff",
       "brand": "#004d40",
@@ -160,7 +206,8 @@ export const COMPASS = {
       "on-warning": "#ffffff",
       "on-error": "#ffffff",
       "default": "#0f172a",
-      "on-announce": "#004d40"
+      "on-announce": "#004d40",
+      "accent-emphasis": "#c5913b"
     },
     "border": {
       "default": "#e5e7eb",
@@ -170,7 +217,7 @@ export const COMPASS = {
       "success": "#10b981",
       "warning": "#f59e0b",
       "error": "#ef4444",
-      "focus": "#004d40",
+      "focus": "#1b2a41",
       "info": "#137fec",
       "input": "#9ca3af",
       "strong-a11y": "#6b7280",
@@ -209,12 +256,38 @@ export const COMPASS = {
       "default": "#5f5b5b",
       "brand": "#004d40",
       "accent": "#d4af37",
-      "success": "#10b981",
-      "warning": "#f59e0b",
+      "success": "#059866",
+      "warning": "#d97706",
       "error": "#ef4444",
       "inverse": "#ffffff",
       "disabled": "#9ca3af",
       "info": "#137fec"
+    },
+    "action": {
+      "primary": "#1b2a41",
+      "primary-hover": "#24364f",
+      "primary-active": "#121d2e",
+      "on-primary": "#ffffff",
+      "edge": "#c5913b",
+      "edge-glint": "#fff1c9",
+      "inverse": "#ffffff",
+      "inverse-hover": "#f4f4f5",
+      "inverse-active": "#e5e7eb",
+      "on-inverse": "#000b09",
+      "inverse-outline-edge": "#427b72",
+      "inverse-outline-hover": "#001612",
+      "on-inverse-outline": "#ffffff",
+      "inverse-focus": "#ffffff"
+    },
+    "selected": {
+      "default": "#1b2a41",
+      "on": "#ffffff",
+      "subtle": "rgba(27,42,65,0.10)"
+    },
+    "gradient": {
+      "stage-start": "#eaf3f1",
+      "stage-mid": "#ddece8",
+      "stage-end": "#e9e4d3"
     }
   },
   "dark": {
@@ -222,6 +295,7 @@ export const COMPASS = {
       "primary": "#1f2937",
       "secondary": "#0f172a",
       "tertiary": "#2a3340",
+      "hover": "#2a3340",
       "inverse": "#ffffff",
       "brand": "#14a89a",
       "brand-light": "#1d3d47",
@@ -247,14 +321,15 @@ export const COMPASS = {
       "brand-translucent": "rgba(0,77,64,0.25)",
       "accent-translucent": "rgba(212,175,55,0.12)",
       "error-translucent": "rgba(158,36,36,0.42)",
-      "warning-translucent": "rgba(230,165,20,0.40)",
-      "success-translucent": "rgba(60,140,122,0.40)",
-      "info-translucent": "rgba(31,89,158,0.42)",
+      "warning-translucent": "rgba(180,83,9,0.40)",
+      "success-translucent": "rgba(30,122,82,0.40)",
+      "info-translucent": "rgba(30,90,158,0.42)",
       "card-translucent": "rgba(0,28,22,0.40)",
       "card-tint-brand": "rgba(20,58,59,0.40)",
       "announce": "#134e4a",
       "unit-rest": "#2b5d59",
-      "unit-done": "#2a3441"
+      "unit-done": "#2a3441",
+      "glass": "rgba(31,41,55,0.50)"
     },
     "text": {
       "primary": "#f5f6f8",
@@ -269,14 +344,15 @@ export const COMPASS = {
       "error": "#f87171",
       "on-brand": "#000b09",
       "on-accent": "#000b09",
-      "info": "#2c8ff3",
+      "info": "#5eabf7",
       "on-info": "#fafafa",
       "accent-strong": "#c5913b",
       "on-success": "#0f172a",
       "on-warning": "#0f172a",
       "on-error": "#fafafa",
       "default": "#fafafa",
-      "on-announce": "#99f6e4"
+      "on-announce": "#99f6e4",
+      "accent-emphasis": "#c5913b"
     },
     "border": {
       "default": "#374151",
@@ -286,7 +362,7 @@ export const COMPASS = {
       "success": "#10b981",
       "warning": "#f59e0b",
       "error": "#ef4444",
-      "focus": "#14a89a",
+      "focus": "#e9e4d3",
       "info": "#137fec",
       "input": "#9ca3af",
       "strong-a11y": "#6b7280",
@@ -331,11 +407,39 @@ export const COMPASS = {
       "inverse": "#ffffff",
       "disabled": "#9ca3af",
       "info": "#2c8ff3"
+    },
+    "action": {
+      "primary": "#e9e4d3",
+      "primary-hover": "#ded7c1",
+      "primary-active": "#d2c9ae",
+      "on-primary": "#1b2a41",
+      "edge": "#8c672a",
+      "edge-glint": "#d9ae62",
+      "inverse": "#ffffff",
+      "inverse-hover": "#f4f4f5",
+      "inverse-active": "#e5e7eb",
+      "on-inverse": "#000b09",
+      "inverse-outline-edge": "#427b72",
+      "inverse-outline-hover": "#001612",
+      "on-inverse-outline": "#ffffff",
+      "inverse-focus": "#ffffff"
+    },
+    "selected": {
+      "default": "#e9e4d3",
+      "on": "#1b2a41",
+      "subtle": "rgba(233,228,211,0.10)"
+    },
+    "gradient": {
+      "stage-start": "#1d322c",
+      "stage-mid": "#1b2f33",
+      "stage-end": "#33301f"
     }
   },
   "typography": {
     "font-family": {
-      "display": "IBM Plex Serif",
+      "title": "Young Serif",
+      "copy": "Inclusive Sans",
+      "ui": "Inter",
       "sans": "Inter",
       "mono": "IBM Plex Mono"
     },
@@ -392,6 +496,7 @@ export const COMPASS = {
       "xl": 10,
       "2xl": 12,
       "3xl": 16,
+      "cta": 14,
       "full": 9999
     }
   }

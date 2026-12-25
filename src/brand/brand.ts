@@ -42,7 +42,11 @@ export const C = {
 export const GRADIENT = 'linear-gradient(165deg, #EAF3F1 0%, #DDECE8 55%, #E9E4D3 100%)';
 
 export const F = {
-  display: `"${COMPASS.typography['font-family'].display}", Georgia, serif`,
+  // Compass-Rollen (Entscheidung 29.11.2026): Titel Young Serif, Copy Inclusive
+  // Sans, UI Inter, Mono IBM Plex Mono. `display` und `sans` bleiben als Namen
+  // stehen, damit bestehende Szenen nicht umbenannt werden müssen.
+  display: `"${COMPASS.typography['font-family'].title}", Georgia, serif`,
+  copy: `"${COMPASS.typography['font-family'].copy} Variable", "${COMPASS.typography['font-family'].copy}", system-ui, sans-serif`,
   sans: `"${COMPASS.typography['font-family'].sans} Variable", Inter, system-ui, sans-serif`,
   mono: `"${COMPASS.typography['font-family'].mono}", ui-monospace, monospace`,
 } as const;
@@ -62,10 +66,10 @@ export type FormatId = keyof typeof FORMATS;
 
 /** Video-Typo: Compass-Familien, für Bildschirmdistanz Handy hochskaliert. */
 export const TYPE = {
-  hero: {fontFamily: F.display, fontSize: 124, lineHeight: 1.04, letterSpacing: '-0.02em', fontWeight: 500},
-  display: {fontFamily: F.display, fontSize: 96, lineHeight: 1.06, letterSpacing: '-0.015em', fontWeight: 500},
-  title: {fontFamily: F.sans, fontSize: 56, lineHeight: 1.15, letterSpacing: '-0.01em', fontWeight: 600},
-  body: {fontFamily: F.sans, fontSize: 40, lineHeight: 1.35, fontWeight: 450},
+  hero: {fontFamily: F.display, fontSize: 124, lineHeight: 1.04, letterSpacing: '-0.02em', fontWeight: 400},
+  display: {fontFamily: F.display, fontSize: 96, lineHeight: 1.06, letterSpacing: '-0.015em', fontWeight: 400},
+  title: {fontFamily: F.copy, fontSize: 56, lineHeight: 1.15, letterSpacing: '-0.01em', fontWeight: 600},
+  body: {fontFamily: F.copy, fontSize: 40, lineHeight: 1.35, fontWeight: 400},
   caption: {fontFamily: F.sans, fontSize: 44, lineHeight: 1.25, fontWeight: 600},
   label: {fontFamily: F.mono, fontSize: 24, letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 500},
 } as const;
