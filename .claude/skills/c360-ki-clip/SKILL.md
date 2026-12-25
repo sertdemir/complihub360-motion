@@ -31,10 +31,12 @@ Bei Copy, Dialog, Figuren: vorher `KN-BRAND-001` lesen (Repo `sertdemir/complihu
 3. **Blockout per Code** mit `sims/` (oder Remotion): grobe Körper, echte Kamerapositionen, echtes Timing aus `timeline.json`. Zwei Verwendungen, je Szene wählen:
    - als Video-Referenz für das Modell;
    - nur als Vorlage, aus der der Prompt geschrieben wird.
+   - Faustregel: Soll der Clip anders aussehen als das Blockout (flache Trickfiguren, realistischer Look), die Vorlage wählen. Als Video-Referenz färbt der Look des Blockouts auf das Ergebnis ab. Bei der Vorlage kommt die Idee der Einstellung an, das Timing nur ungefähr; Beats danach auf der Timeline nachziehen. (Aus einem Video, nicht selbst gemessen.)
 4. **Sequenz teilen.** Je Generierung 15 bis 20 Sekunden, auch wenn das Modell mehr kann. An natürlichen Schnitten trennen. Je Generierung nur die Referenzen, die im Bild sind.
 5. **Kosten vorab** über die Vorschau des Connectors. Summe und Deckel dem Nutzer nennen und auf sein Ja warten, bevor der erste Video-Clip läuft. Eine Generierung nie zum Wiederholen doppelt abschicken.
 6. **Entwurf in der kleinsten Auflösung** (480p, wo es sie gibt). Korrekturen dort.
 7. **Prüfung je Szene** (Liste unten), bevor die nächste entsteht. Nur die kaputte Szene neu. Fehlversuche bleiben in `out/<id>/fails/` mit einer Zeile, was brach.
+   - **Erst reparieren, dann neu erzeugen.** Stimmt alles bis auf eine Farbe, ein Stück Schrift oder einen kleinen Bildbereich, den Clip per Code nachziehen (ffmpeg oder Python: Bereich über die Frames verfolgen, nur ihn ändern, Helligkeit und Ton unverändert). Das kostet keine Credits. Eine andere Handlung, Richtung oder Figur braucht einen neuen Take.
 8. **Final** in 1080p oder hochskalieren, wenn das Modell nur 720p kann.
 9. **Auf die Timeline**, dann `review-loop` und `c360-review`.
 10. **Bericht**: Modell, Credits je Szene, Fehlversuche und Ursache. Messwerte in die Tabelle unten nachtragen.
