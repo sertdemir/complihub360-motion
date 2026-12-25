@@ -53,10 +53,10 @@ Volltext: `KN-BRAND-001` im Repo `sertdemir/complihub360-alpha` (`.knowledge/mem
 | UI-Sounds, Pads, Akzente | `sfx/`; weich und meditativ: `sfx/zen.py` (Standard für CompliHub) | ✅ |
 | Sprecherstimme, Musik | ElevenLabs | P1 |
 | 2D-Figuren | Lottie / Rive in Remotion | P2 |
-| Generative Bilder / Clips, Figuren in Bewegung | fal.ai (Flux, Wan, Kling, Veo), Recraft | P3 |
+| Generative Bilder / Clips, Figuren in Bewegung | Higgsfield-Connector oder fal.ai (Kling, Muse Video, Wan, Seedance), Recraft — Ablauf: `c360-ki-clip` | P3 |
 | 3D-Figuren, Props | Blender headless, GLB in three.js | P3 |
 
-Regel: **so wenig generativ wie möglich.** Was Remotion oder `sims/` können, kostet nichts und ist reproduzierbar. Generative Clips nur, wenn sie die Geschichte tragen — und sie landen immer als Clip auf der Remotion-Timeline, damit CI, Captions und Endcard gleich bleiben.
+Regel: **so wenig generativ wie möglich.** Was Remotion oder `sims/` können, kostet nichts und ist reproduzierbar. Generative Clips nur, wenn sie die Geschichte tragen; dann gilt `c360-ki-clip` (Sheets, Blockout, Entwurf, Prüfung je Szene, Credit-Deckel) — und sie landen immer als Clip auf der Remotion-Timeline, damit CI, Captions und Endcard gleich bleiben.
 
 Lange Videos (> 90 s): Kapitel als eigene Compositions mit eigener Timeline; Cutdowns für Reels entstehen aus den Kapiteln.
 
