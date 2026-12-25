@@ -1,0 +1,23 @@
+{
+  "voice": "public/vo/chasing-kling-provider.mp3",
+  "bed": "public/chasing-bed.wav",
+  "bedGain": 0.45,
+  "shots": [
+    {"id": "K1", "file": "out/kling/clips/k1.mp4", "out": 5.0, "vo": [{"in": 0.0, "out": 3.5, "at": 0.4}],
+     "caps": [{"text": "Tuesday. You had plans for Tuesday.", "from": 0.4, "to": 3.8}]},
+    {"id": "K2", "file": "out/kling/clips/k2.mp4", "in": 0.3, "out": 3.8},
+    {"id": "K3", "file": "out/kling/clips/k3.mp4", "out": 5.0},
+    {"id": "K4", "file": "out/kling/clips/k4.mp4", "out": 2.5},
+    {"id": "K5", "file": "out/kling/clips/k5.mp4", "out": 5.0, "audio": true, "gain": 1.6, "label": "AI-generated voice",
+     "caps": [{"text": "I just need… one… week.", "from": 0.5, "to": 4.6}]},
+    {"id": "L1", "file": "out/kling/clips/l1.mp4", "out": 5.0, "vo": [{"in": 3.8, "out": 7.4, "at": 0.6}],
+     "caps": [{"text": "And somewhere along the way, the week got ahead of you.", "from": 0.6, "to": 4.4}]},
+    {"id": "L2", "file": "out/kling/clips/l2.mp4", "in": 0.5, "out": 5.0},
+    {"id": "M1", "file": "out/kling/clips/m1.mp4", "out": 2.2},
+    {"id": "M2", "file": "out/kling/clips/m2.mp4", "out": 5.0, "audio": true, "gain": 1.3, "label": "AI-generated voice",
+     "caps": [{"text": "You don’t have to chase it alone.", "from": 0.6, "to": 4.4}]},
+    {"id": "M3", "file": "out/kling/clips/m3.mp4", "out": 4.6},
+    {"id": "M4", "file": "out/kling/clips/m4.mp4", "out": 4.6},
+    {"id": "M5", "file": "out/kling/clips/m5.mp4", "out": 6.79, "vo": [{"in": 7.6, "out": 12.93, "at": 0.5}]}
+  ]
+}
