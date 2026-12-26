@@ -63,7 +63,7 @@ def cr(P, u):
 
 
 def schweif(P, u, alpha=1.0, length=0.36, r0=30):
-    """Schweif als RGBA-Ebene: runder Kopf, Breite und Deckkraft laufen aus."""
+    """Schweif als RGBA-Ebene: vorn spitz, Breite und Deckkraft laufen nach hinten aus."""
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     if alpha <= 0:
         return lay
@@ -75,7 +75,7 @@ def schweif(P, u, alpha=1.0, length=0.36, r0=30):
         if uu < 0 or uu > 1:
             continue
         x, y = cr(P, uu)
-        r = r0 * (1 - v) ** 1.25 + 2.5
+        r = (r0 * (1 - v) ** 1.25 + 2.5) * min(1.0, (v / 0.14) ** 0.8 + 0.06)  # vorn spitz, kein runder Kopf
         d.ellipse((x - r, y - r, x + r, y + r), fill=GOLD + (int(235 * alpha * (1 - v) ** 1.6),))
     for off, ln, al in ((-26, 0.20, 70), (22, 0.26, 55), (40, 0.14, 40)):
         pts = []

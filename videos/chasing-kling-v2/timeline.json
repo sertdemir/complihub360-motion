@@ -9,7 +9,7 @@
   "label": {
     "text": "AI-generated animation and voices",
     "from": 9.6,
-    "to": 73.2
+    "to": 72.4
   },
   "ev": {
     "logo": 1.25,
@@ -30,20 +30,20 @@
     "part": 47.3,
     "white": 48.7,
     "day": 49.4,
-    "give": 53.6,
-    "table": 58.4,
-    "faces": 64.0,
-    "last": 66.6,
-    "gold": 69.3,
-    "week": 70.4,
-    "outro": 73.2,
-    "wrap": 73.9,
-    "iris": 75.7,
-    "line1": 77.7,
-    "line2": 79.1,
-    "link": 80.4
+    "give": 52.8,
+    "table": 57.6,
+    "faces": 63.2,
+    "last": 65.8,
+    "gold": 68.5,
+    "week": 69.6,
+    "outro": 72.4,
+    "wrap": 73.1,
+    "iris": 74.9,
+    "line1": 76.9,
+    "line2": 78.3,
+    "link": 79.6
   },
-  "duration": 83.2,
+  "duration": 82.4,
   "shots": [
     {
       "id": "01-vorspann",
@@ -103,22 +103,22 @@
     },
     {
       "id": "10-welle",
-      "file": "out/kling2/clips/c10b.mp4",
+      "file": "out/kling3/clips/c10.mp4",
       "in": 0.2,
       "out": 7.8,
       "xfade": 0.4
     },
     {
       "id": "11-schweif-teilt",
-      "file": "out/kling2/c11.mp4",
+      "file": "out/kling3/c11.mp4",
       "in": 0,
       "out": 2.8
     },
     {
       "id": "12-heller-raum",
-      "file": "out/kling2/c12.mp4",
+      "file": "out/kling3/c12.mp4",
       "in": 0,
-      "out": 4.2
+      "out": 3.4
     },
     {
       "id": "13-baustein",
@@ -188,12 +188,12 @@
     {
       "in": 30.2,
       "out": 37.58,
-      "at": 58.7
+      "at": 57.9
     },
     {
       "in": 38.6,
       "out": 43.68,
-      "at": 76.1
+      "at": 75.3
     }
   ],
   "own": {
@@ -240,30 +240,30 @@
       "rightX": 480
     },
     "wave-split": {
-      "out": "out/kling2/c11.mp4",
-      "src": "out/kling2/clips/c10b.mp4",
+      "out": "out/kling3/c11.mp4",
+      "src": "out/kling3/clips/c10.mp4",
       "srcAt": 7.8,
       "hold": 0.2,
       "duration": 2.8,
       "path": [
         [
-          1240,
+          1090,
           1240
         ],
         [
-          1320,
+          1180,
           900
         ],
         [
-          1270,
+          1120,
           560
         ],
         [
-          1340,
+          1200,
           240
         ],
         [
-          1300,
+          1150,
           -160
         ]
       ],
@@ -289,12 +289,12 @@
       }
     },
     "fade-in": {
-      "out": "out/kling2/c12.mp4",
-      "src": "out/kling2/clips/c12.mp4",
-      "srcAt": 0.4,
-      "duration": 4.2,
-      "fade": 1.8,
-      "schweif": 2.0,
+      "out": "out/kling3/c12.mp4",
+      "src": "out/kling3/s12-zoom.mp4",
+      "srcAt": 0,
+      "duration": 3.4,
+      "fade": 1.6,
+      "schweif": 1.8,
       "u": [
         0.3,
         1.0
@@ -306,30 +306,41 @@
       ],
       "path": [
         [
-          1180,
+          1040,
           940
         ],
         [
-          1500,
-          860
+          1260,
+          800
         ],
         [
-          1570,
-          560
+          1250,
+          520
         ],
         [
-          1400,
+          1110,
           300
         ],
         [
-          1500,
+          1300,
           80
         ],
         [
-          1840,
-          -160
+          1720,
+          -180
         ]
-      ]
+      ],
+      "still": {
+        "image": "out/kling3/s12.jpg",
+        "zoom": [
+          1.0,
+          1.05
+        ],
+        "center": [
+          960,
+          470
+        ]
+      }
     },
     "gold-tint": {
       "out": "out/kling2/c16.mp4",
@@ -443,23 +454,23 @@
     },
     {
       "text": "“You don't have to chase it alone.”",
-      "from": 54.5,
-      "to": 56.4
+      "from": 53.7,
+      "to": 55.6
     },
     {
       "text": "CompliHub360 brings you the client's need already structured:",
-      "from": 58.7,
-      "to": 62.8
+      "from": 57.9,
+      "to": 62.0
     },
     {
       "text": "what they ask, what it is based on,",
-      "from": 62.85,
-      "to": 64.95
+      "from": 62.05,
+      "to": 64.15
     },
     {
       "text": "and what is still open.",
-      "from": 65.0,
-      "to": 66.1
+      "from": 64.2,
+      "to": 65.3
     }
   ]
 }
