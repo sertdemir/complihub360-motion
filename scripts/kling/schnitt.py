@@ -4,7 +4,8 @@
 Aufruf: schnitt.py plan.json out.mp4
 
 Der Plan nennt je Einstellung Datei, Ausschnitt (in/out in Sekunden), ob der
-eigene Ton des Clips bleibt, und Untertitel mit Zeiten relativ zur Einstellung.
+eigene Ton des Clips bleibt, und Untertitel mit Zeiten relativ zur Einstellung. Mit "xfade" (Sekunden) blendet
+eine Einstellung weich aus der vorigen über; der Film wird um diese Zeit kürzer.
 Dazu die Erzählerstimme mit Ausschnitten und ein Klangbett. Erzähler ("vo"),
 Untertitel ("captions") und Kennzeichnung ("label") können auch oben im Plan
 stehen, dann mit Zeiten auf der Filmachse: so läuft ein Satz über Schnitte
@@ -49,7 +50,7 @@ def main():
     plan = json.load(open(sys.argv[1]))
     out = sys.argv[2]
     tmp = Path(tempfile.mkdtemp())
-    parts, t0, voice, dialog = [], 0.0, [], []
+    parts, lens, t0, voice, dialog = [], [], 0.0, [], []
     for i, s in enumerate(plan['shots']):
         a, b = s.get('in', 0), s['out']
         dur = round((b - a) * FPS) / FPS
@@ -66,6 +67,16 @@ def main():
         part = tmp / f'p{i:02d}.mp4'
         run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', chain, '-map', f'[{last}]',
              '-an', '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', str(FPS), str(part)])
+        x = s.get('xfade', 0)
+        if x and parts:  # weich aus der vorigen Einstellung überblenden
+            prev, merged = parts.pop(), tmp / f'x{i:02d}.mp4'
+            run(['ffmpeg', '-v', 'error', '-y', '-i', str(prev), '-i', str(part), '-filter_complex',
+                 f'[0:v][1:v]xfade=transition=fade:duration={x}:offset={lens[-1] - x}[v]', '-map', '[v]',
+                 '-an', '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', str(FPS), str(merged)])
+            part, t0 = merged, t0 - x
+            lens[-1] += dur - x
+        else:
+            lens.append(dur)
         parts.append(part)
         if s.get('audio'):
             dialog.append((s['file'], a, dur, t0, s.get('gain', 1.0)))

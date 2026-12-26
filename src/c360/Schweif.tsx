@@ -16,7 +16,7 @@ import {C, clamp01} from '../brand/brand';
 const SAMPLES = 40;
 
 /** Kontur des Bandes zwischen zwei Längen auf dem Pfad. */
-export const schweifKontur = (d: string, s0: number, s1: number, width: number) => {
+export const schweifKontur = (d: string, s0: number, s1: number, width: number, spitz = false) => {
   if (s1 - s0 < 2) return '';
   const left: string[] = [];
   const right: string[] = [];
@@ -30,7 +30,14 @@ export const schweifKontur = (d: string, s0: number, s1: number, width: number) 
     const nx = -tan.y / m;
     const ny = tan.x / m;
     // 0 am Ende, Maximum bei 86 %, runde Spitze
-    const prof = k < 0.86 ? Math.pow(k / 0.86, 1.5) : Math.sqrt(Math.max(0, 1 - ((k - 0.86) / 0.14) ** 2));
+    // spitz: Maximum bei 78 %, davor lang auslaufend, vorn eine feine Spitze
+    const prof = spitz
+      ? k < 0.78
+        ? Math.pow(k / 0.78, 1.8)
+        : Math.pow(Math.max(0, 1 - (k - 0.78) / 0.22), 0.8)
+      : k < 0.86
+        ? Math.pow(k / 0.86, 1.5)
+        : Math.sqrt(Math.max(0, 1 - ((k - 0.86) / 0.14) ** 2));
     const h = (width * prof) / 2;
     left.push(`${(p.x + nx * h).toFixed(1)} ${(p.y + ny * h).toFixed(1)}`);
     right.push(`${(p.x - nx * h).toFixed(1)} ${(p.y - ny * h).toFixed(1)}`);
@@ -51,14 +58,21 @@ export const Schweif: React.FC<{
   out?: number;
   /** Feine Spur hinter dem Band. */
   trail?: boolean;
-}> = ({d, head, tail = 460, width = 26, out = 0, trail = true}) => {
+  /** Lichtpunkt an der Spitze. Ohne ihn läuft das Band vorn spitz zu. */
+  tip?: boolean;
+  /** Das Band wird nach hinten durchsichtig, wie ein Lichtstreif in Bewegung. */
+  soft?: boolean;
+}> = ({d, head, tail = 460, width = 26, out = 0, trail = true, tip: dot = true, soft = false}) => {
   const h = clamp01(head);
   if (h <= 0.001 || out >= 0.999) return null;
   const len = getLength(d);
   const s = h * len;
   const tailNow = tail * (1 - out);
   const tip = getPointAtLength(d, s);
-  if (!tip) return null;
+  const s0 = Math.max(0, s - tailNow);
+  const end = getPointAtLength(d, s0);
+  if (!tip || !end) return null;
+  const gid = `schweif-${Math.round(s0)}-${Math.round(s)}`;
   return (
     <g opacity={1 - out * out}>
       {trail ? (
@@ -73,8 +87,18 @@ export const Schweif: React.FC<{
           opacity={0.55}
         />
       ) : null}
-      <path d={schweifKontur(d, Math.max(0, s - tailNow), s, width)} fill={C.gold} />
-      <circle cx={tip.x} cy={tip.y} r={Math.max(4, width * 0.27)} fill={C.goldBright} />
+      {soft ? (
+        <defs>
+          <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1={end.x} y1={end.y} x2={tip.x} y2={tip.y}>
+            <stop offset="0" stopColor={C.gold} stopOpacity={0} />
+            <stop offset="0.45" stopColor={C.gold} stopOpacity={0.55} />
+            <stop offset="0.85" stopColor={C.goldBright} stopOpacity={1} />
+            <stop offset="1" stopColor={C.goldOnPetrol} stopOpacity={1} />
+          </linearGradient>
+        </defs>
+      ) : null}
+      <path d={schweifKontur(d, s0, s, width, !dot)} fill={soft ? `url(#${gid})` : C.gold} />
+      {dot ? <circle cx={tip.x} cy={tip.y} r={Math.max(4, width * 0.27)} fill={C.goldBright} /> : null}
     </g>
   );
 };

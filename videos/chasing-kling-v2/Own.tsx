@@ -23,11 +23,11 @@ export const ChasingIntro: React.FC = () => {
   const t = frame / fps;
   const I = TL.intro;
   const head = prog(t, I.schweif.from, I.schweif.to, EASE.move);
-  const out = prog(t, I.schweif.out[0], I.schweif.out[1], EASE.exit);
   const pres = prog(t, I.presents, I.presents + 0.7, EASE.enter);
   const fade = 1 - prog(t, I.fade[0], I.fade[1], EASE.exit);
-  // Bahn: von links unten in einem Bogen durch die Bildmarke, Auslauf wie der Schwung im Logo.
-  const d = 'M -200 760 C 300 760, 620 520, 850 452 C 960 420, 1060 400, 1130 372';
+  // Bahn: von links unten in einem Bogen durch die Bildmarke und oben rechts aus dem Bild,
+  // in der Richtung des Schwungs im Logo. Die Marke erscheint, wo der Schweif durchzieht.
+  const d = 'M -420 900 C 240 860, 640 570, 870 452 C 1040 366, 1700 130, 3500 -260';
   return (
     <AbsoluteFill style={{background: BLACK}}>
       <AbsoluteFill style={{opacity: fade, alignItems: 'center', justifyContent: 'center'}}>
@@ -50,7 +50,7 @@ export const ChasingIntro: React.FC = () => {
           </div>
         </div>
         <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
-          <Schweif d={d} head={head} out={out} tail={620} width={30} trail={false} />
+          <Schweif d={d} head={head} tail={900} width={24} trail={false} tip={false} soft />
         </svg>
       </AbsoluteFill>
     </AbsoluteFill>
@@ -58,18 +58,20 @@ export const ChasingIntro: React.FC = () => {
 };
 
 /**
- * Schluss: letztes Bild der Tisch-Einstellung. Die goldene Figur geht in Licht
- * auf, daraus löst sich der Schweif, legt sich um die Woche auf dem Tisch, und
- * aus der Woche öffnet sich die Markenfläche mit Logo und den zwei Zeilen.
+ * Schluss: letztes Bild der Tisch-Einstellung. Erst verschwindet die goldene
+ * Figur: sie wird zu einer Lichtfläche in ihrer eigenen Form. Diese zieht sich
+ * zu einem Streif zusammen, und aus ihm läuft der Schweif los, legt sich um die
+ * Woche auf dem Tisch, und aus der Woche öffnet sich die Markenfläche mit Logo,
+ * den zwei Zeilen und der Adresse.
  */
 export const ChasingOutro: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const t = frame / fps;
   const O = TL.outro;
-  const bloomIn = prog(t, O.bloom[0], O.bloom[1], EASE.enter);
-  // Das Licht bleibt stehen, bis die Markenfläche es überdeckt: die Figur ist dann schon Schweif.
-  const bloom = bloomIn;
+  const gone = prog(t, O.dissolve[0], O.dissolve[1], EASE.move);
+  const sq = prog(t, O.squeeze[0], O.squeeze[1], EASE.move);
+  const light = gone * (1 - sq);
   const head = prog(t, O.schweif.from, O.schweif.to, EASE.move);
   const out = prog(t, O.schweif.out[0], O.schweif.out[1], EASE.exit);
   const iris = prog(t, O.iris, O.iris + 0.8, EASE.move);
@@ -84,30 +86,58 @@ export const ChasingOutro: React.FC = () => {
   const l1 = prog(t, O.line1, O.line1 + 0.7, EASE.enter);
   const l2 = prog(t, O.line2, O.line2 + 0.7, EASE.enter);
   const lab = prog(t, O.label, O.label + 0.6, EASE.enter);
+  const link = prog(t, O.link, O.link + 0.7, EASE.enter);
+  const full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
   const line: React.CSSProperties = {fontFamily: F.display, fontWeight: 500, fontSize: 64, lineHeight: 1.15, color: C.onPetrol};
   return (
     <AbsoluteFill style={{background: BLACK}}>
       <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: `${cx}px ${cy}px`}}>
-        <Img src={staticFile(O.bg)} style={{width: '100%', height: '100%'}} />
+        <Img src={staticFile(O.clean)} style={full} />
+        <Img src={staticFile(O.figure)} style={{...full, opacity: 1 - gone}} />
         <AbsoluteFill
           style={{
-            background: `radial-gradient(ellipse 250px 520px at ${wx}px ${wy}px, rgba(255,244,214,${bloom}) 0%, rgba(250,226,170,${bloom}) 58%, rgba(232,190,104,${bloom * 0.6}) 78%, rgba(197,145,59,0) 100%)`,
+            opacity: light * 0.55,
+            background: `radial-gradient(ellipse 210px 470px at ${wx}px ${wy}px, rgba(255,240,200,0.9) 0%, rgba(250,226,170,0.5) 55%, rgba(232,190,104,0) 100%)`,
+          }}
+        />
+        <Img
+          src={staticFile(O.glow)}
+          style={{
+            ...full,
+            opacity: light,
+            transformOrigin: `${wx}px ${wy - 120}px`,
+            transform: `scale(${1 - 0.9 * sq}, ${1 - 0.55 * sq})`,
+            filter: `blur(${2 + sq * 10}px)`,
           }}
         />
         <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
-          <Schweif d={d} head={head} out={out} tail={560} width={30} trail={false} />
+          <Schweif d={d} head={head} out={out} tail={620} width={26} trail={false} tip={false} soft />
         </svg>
       </AbsoluteFill>
       {iris > 0 ? (
         <AbsoluteFill style={{clipPath: `circle(${r}px at ${cx}px ${cy}px)`}}>
           <Backdrop t={t} variant="petrol" glow={0.4} glowY={40} />
-          <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', gap: 60}}>
-            <Logo lockup="stacked" tone="on-petrol" height={280} start={O.iris + 0.35} withClaim={false} />
+          <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', gap: 48, paddingBottom: 40}}>
+            <Logo lockup="stacked" tone="on-petrol" height={250} start={O.iris + 0.35} withClaim={false} />
             <div style={{textAlign: 'center'}}>
               <div style={{...line, opacity: l1, transform: `translateY(${(1 - l1) * 16}px)`}}>Prepare for the client.</div>
               <div style={{...line, color: C.goldOnPetrol, opacity: l2, transform: `translateY(${(1 - l2) * 16}px)`}}>
                 Spend the call earning their trust.
               </div>
+            </div>
+            <div
+              style={{
+                fontFamily: F.sans,
+                fontWeight: 500,
+                fontSize: 38,
+                letterSpacing: '0.06em',
+                color: C.onPetrol,
+                opacity: link,
+                transform: `translateY(${(1 - link) * 12}px)`,
+                marginTop: -6,
+              }}
+            >
+              www.complihub360.com
             </div>
           </AbsoluteFill>
           <div

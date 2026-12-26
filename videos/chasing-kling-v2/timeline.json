@@ -38,15 +38,16 @@
     "week": 70.4,
     "outro": 73.2,
     "wrap": 73.9,
-    "iris": 75.4,
-    "line1": 77.4,
-    "line2": 78.8
+    "iris": 75.7,
+    "line1": 77.7,
+    "line2": 79.1,
+    "link": 80.4
   },
-  "duration": 82.2,
+  "duration": 83.2,
   "shots": [
     {
       "id": "01-vorspann",
-      "file": "out/kling2/c01.mp4",
+      "file": "out/kling3/c01.mp4",
       "in": 0,
       "out": 9.6
     },
@@ -103,8 +104,9 @@
     {
       "id": "10-welle",
       "file": "out/kling2/clips/c10b.mp4",
-      "in": 0.6,
-      "out": 7.8
+      "in": 0.2,
+      "out": 7.8,
+      "xfade": 0.4
     },
     {
       "id": "11-schweif-teilt",
@@ -152,9 +154,9 @@
     },
     {
       "id": "18-schluss",
-      "file": "out/kling2/c18.mp4",
+      "file": "out/kling3/c18.mp4",
       "in": 0,
-      "out": 9.0
+      "out": 10.0
     }
   ],
   "vo": [
@@ -191,104 +193,7 @@
     {
       "in": 38.6,
       "out": 43.68,
-      "at": 75.8
-    }
-  ],
-  "captions": [
-    {
-      "text": "This is Daniel.",
-      "from": 4.9,
-      "to": 5.9
-    },
-    {
-      "text": "He helps companies with their compliance questions.",
-      "from": 5.95,
-      "to": 8.45
-    },
-    {
-      "text": "This was meant to be a good week.",
-      "from": 8.7,
-      "to": 10.95
-    },
-    {
-      "text": "Monday went into finding out what the client actually needs.",
-      "from": 11.0,
-      "to": 14.15
-    },
-    {
-      "text": "Tuesday was for the answer.",
-      "from": 14.2,
-      "to": 16.3
-    },
-    {
-      "text": "Then the question changed.",
-      "from": 16.9,
-      "to": 18.75
-    },
-    {
-      "text": "So did the documents.",
-      "from": 18.8,
-      "to": 20.2
-    },
-    {
-      "text": "And Tuesday… was gone.",
-      "from": 20.25,
-      "to": 21.95
-    },
-    {
-      "text": "Wednesday went the same way.",
-      "from": 27.5,
-      "to": 29.05
-    },
-    {
-      "text": "Then Thursday.",
-      "from": 29.2,
-      "to": 30.1
-    },
-    {
-      "text": "“I just need… one… week.”",
-      "from": 31.0,
-      "to": 35.2
-    },
-    {
-      "text": "Every open question.",
-      "from": 38.2,
-      "to": 39.85
-    },
-    {
-      "text": "Every missing document.",
-      "from": 39.9,
-      "to": 41.55
-    },
-    {
-      "text": "Every call to prepare.",
-      "from": 41.6,
-      "to": 43.55
-    },
-    {
-      "text": "All at once.",
-      "from": 43.6,
-      "to": 44.5
-    },
-    {
-      "text": "“You don't have to chase it alone.”",
-      "from": 54.5,
-      "to": 56.4
-    },
-    {
-      "text": "CompliHub360 brings you the client's need already structured:",
-      "from": 58.7,
-      "to": 62.8
-    },
-    {
-      "text": "what they ask, what it is based on,",
-      "from": 62.85,
-      "to": 64.95
-    },
-    {
-      "text": "and what is still open.",
-      "from": 65.0,
-      "to": 66.1
+      "at": 76.1
     }
   ],
   "own": {
@@ -459,5 +364,102 @@
         2.9
       ]
     }
-  }
+  },
+  "captionsOff": [
+    {
+      "text": "This is Daniel.",
+      "from": 4.9,
+      "to": 5.9
+    },
+    {
+      "text": "He helps companies with their compliance questions.",
+      "from": 5.95,
+      "to": 8.45
+    },
+    {
+      "text": "This was meant to be a good week.",
+      "from": 8.7,
+      "to": 10.95
+    },
+    {
+      "text": "Monday went into finding out what the client actually needs.",
+      "from": 11.0,
+      "to": 14.15
+    },
+    {
+      "text": "Tuesday was for the answer.",
+      "from": 14.2,
+      "to": 16.3
+    },
+    {
+      "text": "Then the question changed.",
+      "from": 16.9,
+      "to": 18.75
+    },
+    {
+      "text": "So did the documents.",
+      "from": 18.8,
+      "to": 20.2
+    },
+    {
+      "text": "And Tuesday… was gone.",
+      "from": 20.25,
+      "to": 21.95
+    },
+    {
+      "text": "Wednesday went the same way.",
+      "from": 27.5,
+      "to": 29.05
+    },
+    {
+      "text": "Then Thursday.",
+      "from": 29.2,
+      "to": 30.1
+    },
+    {
+      "text": "“I just need… one… week.”",
+      "from": 31.0,
+      "to": 35.2
+    },
+    {
+      "text": "Every open question.",
+      "from": 38.2,
+      "to": 39.85
+    },
+    {
+      "text": "Every missing document.",
+      "from": 39.9,
+      "to": 41.55
+    },
+    {
+      "text": "Every call to prepare.",
+      "from": 41.6,
+      "to": 43.55
+    },
+    {
+      "text": "All at once.",
+      "from": 43.6,
+      "to": 44.5
+    },
+    {
+      "text": "“You don't have to chase it alone.”",
+      "from": 54.5,
+      "to": 56.4
+    },
+    {
+      "text": "CompliHub360 brings you the client's need already structured:",
+      "from": 58.7,
+      "to": 62.8
+    },
+    {
+      "text": "what they ask, what it is based on,",
+      "from": 62.85,
+      "to": 64.95
+    },
+    {
+      "text": "and what is still open.",
+      "from": 65.0,
+      "to": 66.1
+    }
+  ]
 }
