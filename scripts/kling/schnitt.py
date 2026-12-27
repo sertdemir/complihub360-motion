@@ -6,7 +6,7 @@ Aufruf: schnitt.py plan.json out.mp4
 Der Plan nennt je Einstellung Datei, Ausschnitt (in/out in Sekunden), ob der
 eigene Ton des Clips bleibt, und Untertitel mit Zeiten relativ zur Einstellung. Mit "xfade" (Sekunden) blendet
 eine Einstellung weich aus der vorigen über; der Film wird um diese Zeit kürzer.
-Dazu die Erzählerstimme mit Ausschnitten und ein Klangbett. Erzähler ("vo"),
+Dazu die Erzählerstimme mit Ausschnitten, ein Klangbett und wahlweise Musik ("music"). Erzähler ("vo"),
 Untertitel ("captions") und Kennzeichnung ("label") können auch oben im Plan
 stehen, dann mit Zeiten auf der Filmachse: so läuft ein Satz über Schnitte
 hinweg. Alle Zeiten stehen im Plan, nichts im Skript.
@@ -105,6 +105,13 @@ def main():
     ins, fc, mix = ['-i', str(silent), '-i', plan['bed']], [], []
     fc.append(f"[1:a]atrim=0:{t0},afade=t=in:d=0.6,afade=t=out:st={t0 - 1.5}:d=1.5,volume={plan.get('bedGain', 0.5)}[bed]")
     n = 2
+    if plan.get('music'):  # Musik unter das Klangbett; beide weichen der Sprache aus
+        m = plan['music']
+        ins += ['-i', m['file']]
+        fc.append(f"[2:a]aresample=48000,atrim={m.get('in', 0)}:{m.get('in', 0) + t0},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,"
+                  f"afade=t=out:st={t0 - 2.0}:d=2.0,volume={m.get('gain', 0.5)}[mus]")
+        fc.append("[bed][mus]amix=inputs=2:normalize=0[bed2]")
+        n = 3
     for a, b, at in voice:
         ins += ['-i', plan['voice']]
         fc.append(f"[{n}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b - a - 0.05}:d=0.05,"
@@ -118,7 +125,7 @@ def main():
         mix.append(f'[s{n}]')
         n += 1
     fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,asplit[sp1][sp2]")
-    fc.append("[bed][sp1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck]")
+    fc.append(f"[{'bed2' if plan.get('music') else 'bed'}][sp1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck]")
     fc.append("[duck][sp2]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
     run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[a]',
          '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', '-t', str(t0), out])

@@ -5,51 +5,46 @@
   "format": "16:9",
   "voice": "public/vo/chasing-kling-v2-provider.mp3",
   "bed": "public/chasing-kling-v2-bed.wav",
-  "bedGain": 0.55,
-  "label": {
-    "text": "AI-generated animation and voices",
-    "from": 9.6,
-    "to": 72.4
-  },
+  "bedGain": 0.32,
   "ev": {
     "logo": 1.25,
     "presents": 2.7,
     "black": 5.4,
-    "desk": 9.6,
-    "tueFall": 15.55,
-    "startle": 16.6,
-    "hop": 20.2,
-    "split": 23.4,
-    "calendar": 26.2,
-    "wed": 28.3,
-    "thu": 30.2,
-    "spent": 31.0,
-    "dots": 35.4,
-    "wave": 39.4,
-    "schweif": 46.6,
-    "part": 47.3,
-    "white": 48.7,
-    "day": 49.4,
-    "give": 52.8,
-    "table": 57.6,
-    "faces": 63.2,
-    "last": 65.8,
-    "gold": 68.5,
-    "week": 69.6,
-    "outro": 72.4,
-    "wrap": 73.1,
-    "iris": 74.9,
-    "line1": 76.9,
-    "line2": 78.3,
-    "link": 79.6
+    "desk": 5.6,
+    "tueFall": 11.55,
+    "startle": 12.6,
+    "hop": 16.2,
+    "split": 19.4,
+    "calendar": 22.2,
+    "wed": 24.3,
+    "thu": 26.2,
+    "spent": 27.0,
+    "dots": 31.4,
+    "wave": 35.4,
+    "schweif": 42.6,
+    "part": 43.3,
+    "white": 44.7,
+    "day": 45.4,
+    "give": 48.8,
+    "table": 53.6,
+    "faces": 59.2,
+    "last": 61.8,
+    "gold": 64.5,
+    "week": 65.6,
+    "outro": 68.4,
+    "wrap": 69.1,
+    "iris": 70.9,
+    "line1": 72.9,
+    "line2": 74.3,
+    "link": 75.6
   },
-  "duration": 82.4,
+  "duration": 78.4,
   "shots": [
     {
       "id": "01-vorspann",
       "file": "out/kling3/c01.mp4",
       "in": 0,
-      "out": 9.6
+      "out": 5.6
     },
     {
       "id": "02-bildschirm",
@@ -163,37 +158,37 @@
     {
       "in": 0.2,
       "out": 3.78,
-      "at": 4.9
+      "at": 5.8
     },
     {
       "in": 4.44,
       "out": 12.1,
-      "at": 8.7
+      "at": 9.6
     },
     {
       "in": 13.0,
       "out": 18.05,
-      "at": 16.9
+      "at": 17.3
     },
     {
       "in": 19.0,
       "out": 21.58,
-      "at": 27.5
+      "at": 23.5
     },
     {
       "in": 22.9,
       "out": 29.18,
-      "at": 38.2
+      "at": 34.2
     },
     {
       "in": 30.2,
       "out": 37.58,
-      "at": 57.9
+      "at": 53.9
     },
     {
       "in": 38.6,
       "out": 43.68,
-      "at": 75.3
+      "at": 71.3
     }
   ],
   "own": {
@@ -472,5 +467,34 @@
       "from": 64.2,
       "to": 65.3
     }
-  ]
+  ],
+  "labelOff": {
+    "text": "AI-generated animation and voices",
+    "from": 9.6,
+    "to": 72.4
+  },
+  "music": {
+    "file": "public/chasing-kling-v3-musik-schnitt.wav",
+    "source": "public/chasing-kling-v3-musik.mp3",
+    "gain": 0.34,
+    "segments": [
+      [
+        0,
+        20.06
+      ],
+      [
+        24.73,
+        50.0
+      ],
+      [
+        53.93,
+        66.71
+      ],
+      [
+        56.05,
+        80.0
+      ]
+    ],
+    "xfade": 0.04
+  }
 }
