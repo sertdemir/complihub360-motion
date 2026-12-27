@@ -1,0 +1,117 @@
+{
+ "fps": 60,
+ "duration": 61.5,
+ "ev": {
+  "sprint": 3.2,
+  "brake": 3.75,
+  "catch": 4.3,
+  "crouch": 5.3,
+  "apex": 6.0,
+  "wed": 5.3,
+  "escape": 6.05,
+  "go": 6.7,
+  "startFrame": 62,
+  "run2": 8.3,
+  "thu": 9.0,
+  "fri": 9.7,
+  "grab": 10.5,
+  "away": 12.4,
+  "brake2": 14.2,
+  "rumble": 18.4,
+  "wave": 19.6,
+  "backoff": 23.6,
+  "still": 28.5,
+  "comet": 31.6,
+  "light": 32.5,
+  "land": 34.6,
+  "formed": 35.3,
+  "tueDown": 35.6,
+  "tueTouch": 36.3,
+  "tueGive": 37.0,
+  "goldTurn": 37.4,
+  "goldWalk": 37.6,
+  "tuePlace": 38.5,
+  "goldBack": 39.3,
+  "mon": 40.0,
+  "fri2": 41.6,
+  "thu2": 43.5,
+  "wedPluck": 45.3,
+  "wedToss": 46.4,
+  "wedCatch": 47.1,
+  "wedPlace": 47.8,
+  "done": 48.6,
+  "cheer": 49.1,
+  "cheerApex": 49.85,
+  "outro": 52.0,
+  "under": 52.7,
+  "underEnd": 53.5,
+  "iris": 54.0,
+  "logo": 54.6,
+  "line1": 56.2,
+  "line2": 58.0
+ },
+ "cap": [
+  {
+   "at": 1.25,
+   "len": 2.3,
+   "text": "Tuesday. You had plans for Tuesday."
+  },
+  {
+   "at": 9.28,
+   "len": 2.47,
+   "text": "And for Wednesday. And Thursday."
+  },
+  {
+   "at": 22.25,
+   "len": 2.9,
+   "text": "And somewhere along the way, the week got ahead of you."
+  },
+  {
+   "at": 35.93,
+   "len": 1.32,
+   "text": "You don’t have to chase it alone."
+  }
+ ],
+ "voFile": {
+  "src": "public/vo/chasing-provider.mp3",
+  "cuts": [
+   [
+    0.0,
+    3.2
+   ],
+   [
+    3.3,
+    6.5
+   ],
+   [
+    6.6,
+    10.5
+   ],
+   [
+    10.6,
+    12.7
+   ],
+   [
+    12.75,
+    14.6
+   ],
+   [
+    14.6,
+    16.0
+   ],
+   [
+    16.05,
+    18.24
+   ]
+  ],
+  "at": [
+   0.7,
+   8.9,
+   21.6,
+   35.5,
+   54.9,
+   56.3,
+   58.0
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "TrailerPartner",
+  "format": "wide",
+  "profile": "calm",
+  "fps": 30,
+  "duration": 95,
+  "look": "editorial-line-art",
+  "storyboard": {
+    "t1": "A",
+    "t2": "B",
+    "t3": "B",
+    "t4": "A",
+    "t5": "C"
+  },
+  "t1": {
+    "in": 0,
+    "out": 18,
+    "chart": 1.2,
+    "question": 9.5,
+    "figures": 0.3,
+    "growth": 4.5
+  },
+  "t2": {
+    "in": 18,
+    "out": 42,
+    "tabs": [
+      19,
+      22,
+      25,
+      28
+    ],
+    "draft": 31,
+    "pause": 34.5,
+    "cuts": [
+      36,
+      38,
+      40
+    ]
+  },
+  "t3": {
+    "in": 42,
+    "out": 57,
+    "loop": [
+      42.6,
+      45.4,
+      48.2,
+      51
+    ],
+    "super": 51.8
+  },
+  "t4": {
+    "in": 57,
+    "out": 83,
+    "replay": 57.4,
+    "link": 61.5,
+    "riskmap": 66,
+    "providers": 71.5,
+    "choice": 77,
+    "super": 62.5,
+    "superOut": 70.5,
+    "rest": 79.5
+  },
+  "t5": {
+    "in": 83,
+    "out": 95,
+    "lines": [
+      83.6,
+      86.2,
+      88.8
+    ],
+    "figures": 90.2,
+    "logo": 91.4
+  }
+}
