@@ -81,14 +81,14 @@ def main():
         if s.get('audio'):
             dialog.append((s['file'], a, dur, t0, s.get('gain', 1.0)))
         for v in s.get('vo', []):
-            voice.append((v['in'], v['out'], t0 + v['at']))
+            voice.append((v['in'], v['out'], t0 + v['at'], v.get('file')))
         t0 += dur
     lst = tmp / 'list.txt'
     lst.write_text(''.join(f"file '{p}'\n" for p in parts))
     silent = tmp / 'silent.mp4'
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c', 'copy', str(silent)])
     for v in plan.get('vo', []):
-        voice.append((v['in'], v['out'], v['at']))
+        voice.append((v['in'], v['out'], v['at'], v.get('file')))
     glob = plan.get('captions', []) + ([dict(plan['label'], label=plan['label']['text'], text=None)] if plan.get('label') else [])
     if glob:
         ins, chain, last = ['-i', str(silent)], [], '0:v'
@@ -112,8 +112,8 @@ def main():
                   f"afade=t=out:st={t0 - 2.0}:d=2.0,volume={m.get('gain', 0.5)}[mus]")
         fc.append("[bed][mus]amix=inputs=2:normalize=0[bed2]")
         n = 3
-    for a, b, at in voice:
-        ins += ['-i', plan['voice']]
+    for a, b, at, vf in voice:
+        ins += ['-i', vf or plan['voice']]
         fc.append(f"[{n}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b - a - 0.05}:d=0.05,"
                   f"adelay={int(at * 1000)}:all=1[s{n}]")
         mix.append(f'[s{n}]')

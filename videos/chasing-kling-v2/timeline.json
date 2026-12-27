@@ -181,9 +181,11 @@
       "at": 34.2
     },
     {
-      "in": 30.2,
-      "out": 37.58,
-      "at": 53.9
+      "in": 0.0,
+      "out": 7.96,
+      "at": 53.9,
+      "file": "public/vo/chasing-kling-v2-l6-comply.mp3",
+      "say": "Comply Hub three sixty brings you the client's need already structured: what they ask, what it is based on, and what is still open."
     },
     {
       "in": 38.6,
@@ -496,5 +498,8 @@
       ]
     ],
     "xfade": 0.04
+  },
+  "pronunciation": {
+    "CompliHub360": "Comply Hub three sixty"
   }
 }
