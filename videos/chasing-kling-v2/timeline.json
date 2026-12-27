@@ -188,9 +188,11 @@
       "say": "Comply Hub three sixty brings you the client's need already structured: what they ask, what it is based on, and what is still open."
     },
     {
-      "in": 38.6,
-      "out": 43.68,
-      "at": 71.3
+      "in": 0.15,
+      "out": 5.7,
+      "at": 71.0,
+      "file": "public/vo/chasing-kling-v2-l7-comply.mp3",
+      "say": "Comply Hub three sixty. Prepare for the client. Spend the call earning their trust."
     }
   ],
   "own": {
